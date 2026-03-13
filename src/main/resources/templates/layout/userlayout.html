@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+
+	<!-- theme meta -->
+	<meta name="theme-name" content="quixlab" />
+
+	<title>User</title>
+	<!-- Favicon icon -->
+	<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.png">
+	<!-- Pignose Calender -->
+	<link th:href="@{/plugins/pg-calendar/css/pignose.calendar.min.css}" rel="stylesheet">
+	<!-- Chartist -->
+	<link rel="stylesheet" th:href="@{/plugins/chartist/css/chartist.min.css}">
+	<link rel="stylesheet" th:href="@{/plugins/chartist-plugin-tooltips/css/chartist-plugin-tooltip.css}">
+	<!-- Custom Stylesheet -->
+	<link th:href="@{/css/style.css}" rel="stylesheet">
+	
+	
+	<style>
+		.error {
+			color: red;
+			display: none;
+		}
+
+
+		.user-info-container {
+			background-color: rgb(255, 255, 255);
+
+			border-radius: 5px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.user-info-text {
+			font-size: 30px;
+			font-weight: bold;
+			color: #333;
+			text-align: center;
+			margin-top: 20px;
+		}
+	</style>
+</head>
+
+<body>
+
+	<!--*******************
+        Preloader start
+    ********************-->
+	<div id="preloader">
+		<div class="loader">
+			<svg class="circular" viewBox="25 25 50 50">
+				<circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+			</svg>
+		</div>
+	</div>
+	<!--*******************
+        Preloader end
+    ********************-->
+
+
+	<!--**********************************
+        Main wrapper start
+    ***********************************-->
+	<div id="main-wrapper">
+
+		<!--**********************************
+            Nav header start
+        ***********************************-->
+		<!--  <div class="nav-header">
+            <div class="brand-logo">
+                <a href="index.html">
+                    <b class="logo-abbr"><img src="images/image2.png" alt=""> </b>
+                    <span class="logo-compact"><img src="./images/logo-compact.png" alt=""></span>
+                    <span class="brand-title">
+                    <h3>  Rehabilitation 
+Council of India </h3>
+                    </span>
+                </a>
+            </div>
+        </div>-->
+
+		<div class="nav-header">
+			<div style="text-align: center;">
+				<a href="index.html">
+					<img src="/images/image2.png" alt="" style="width: 35%;">
+				</a>
+			</div>
+		</div>
+		<!--**********************************
+            Nav header end
+        ***********************************-->
+
+		<!--**********************************
+            Header start
+        ***********************************-->
+		<div class="header">
+			<div class="header-content clearfix">
+
+				<div class="nav-control">
+					<div class="hamburger">
+						<span class="toggle-icon"><i class="icon-menu"></i></span>
+					</div>
+				</div>
+				<div class="header-left">
+					<div class="input-group icons">
+
+						<div class="drop-down animated flipInX d-md-none">
+
+						</div>
+
+
+					</div>
+				</div>
+				<div class="user-info-container" th:if="${currentUser}">
+					<p class="user-info-text" th:text="'School Name :-  ' + ${currentUser}"></p>
+				</div>
+
+
+
+
+
+				<div class="header-right">
+					<ul class="clearfix">
+						<li class="icons dropdown">
+							<div class="user-img c-pointer position-relative" data-toggle="dropdown">
+								<span class="activity active"></span>
+								<img src="/images/user/1.png" height="40" width="40" alt="">
+							</div>
+							<div class="drop-down dropdown-profile animated fadeIn dropdown-menu">
+								<div class="dropdown-content-body">
+									<ul>
+
+
+										<li th:unless="${currentUser}">
+											<p>Not logged in</p>
+										</li>
+										<li><a th:href="@{/logout}"><i class="icon-key"></i> <span>Logout</span></a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!--**********************************
+            Header end ti-comment-alt
+        ***********************************-->
+
+		<!--**********************************
+            Sidebar start
+        ***********************************-->
+		<div class="nk-sidebar">
+			<div class="nk-nav-scroll">
+				<ul class="metismenu" id="menu">
+
+
+
+					<li><a th:href="@{/braille/user/dashboard}">Dashboard</a></li>
+
+					<li class="nav-label"></li>
+
+					<li><a th:href="@{/braille/user/disttostudent}">Distribute Book to Student </a></li>
+					<li><a th:href="@{/braille/user/studentList}">Student List</a></li>
+					<!--<li><a th:href="@{/braille/user/schoolBookAllocation}"> Book Allocation</a></li>-->
+					<li><a th:href="@{/braille/user/schoolBookInventory}"> Book Inventory</a></li>
+					<li><a th:href="@{/braille/user/booksRequestToBraillePress}"> Books Request to Braille Press </a>
+					</li>
+
+
+					<!--  <li class="mega-menu mega-menu-sm">
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-speedometer menu-icon"></i><span class="nav-text"> Proposal of Approval Detail</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="/fileDownload">File Download</a></li>
+                            <li><a href="./layout-blank.html"> Approval Stutus</a></li>
+                            <li><a href="/fileUpload">Update</a></li>
+                        </ul>
+                    </li>-->
+
+
+					<!--  <li class="mega-menu mega-menu-sm">
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-globe-alt menu-icon"></i><span class="nav-text">Layouts</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="./layout-blank.html">Blank</a></li>
+                            <li><a href="./layout-one-column.html">One Column</a></li>
+                            <li><a href="./layout-two-column.html">Two column</a></li>
+                            <li><a href="./layout-compact-nav.html">Compact Nav</a></li>
+                            <li><a href="./layout-vertical.html">Vertical</a></li>
+                            <li><a href="./layout-horizontal.html">Horizontal</a></li>
+                            <li><a href="./layout-boxed.html">Boxed</a></li>
+                            <li><a href="./layout-wide.html">Wide</a></li>
+                            
+                            
+                            <li><a href="./layout-fixed-header.html">Fixed Header</a></li>
+                            <li><a href="layout-fixed-sidebar.html">Fixed Sidebar</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-label">Apps</li>
+                    <li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-envelope menu-icon"></i> <span class="nav-text">Email</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="./email-inbox.html">Inbox</a></li>
+                            <li><a href="./email-read.html">Read</a></li>
+                            <li><a href="./email-compose.html">Compose</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-screen-tablet menu-icon"></i><span class="nav-text">Apps</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="./app-profile.html">Profile</a></li>
+                            <li><a href="./app-calender.html">Calender</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-graph menu-icon"></i> <span class="nav-text">Charts</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="./chart-flot.html">Flot</a></li>
+                            <li><a href="./chart-morris.html">Morris</a></li>
+                            <li><a href="./chart-chartjs.html">Chartjs</a></li>
+                            <li><a href="./chart-chartist.html">Chartist</a></li>
+                            <li><a href="./chart-sparkline.html">Sparkline</a></li>
+                            <li><a href="./chart-peity.html">Peity</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-label">UI Components</li>
+                    <li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-grid menu-icon"></i><span class="nav-text">UI Components</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="./ui-accordion.html">Accordion</a></li>
+                            <li><a href="./ui-alert.html">Alert</a></li>
+                            <li><a href="./ui-badge.html">Badge</a></li>
+                            <li><a href="./ui-button.html">Button</a></li>
+                            <li><a href="./ui-button-group.html">Button Group</a></li>
+                            <li><a href="./ui-cards.html">Cards</a></li>
+                            <li><a href="./ui-carousel.html">Carousel</a></li>
+                            <li><a href="./ui-dropdown.html">Dropdown</a></li>
+                            <li><a href="./ui-list-group.html">List Group</a></li>
+                            <li><a href="./ui-media-object.html">Media Object</a></li>
+                            <li><a href="./ui-modal.html">Modal</a></li>
+                            <li><a href="./ui-pagination.html">Pagination</a></li>
+                            <li><a href="./ui-popover.html">Popover</a></li>
+                            <li><a href="./ui-progressbar.html">Progressbar</a></li>
+                            <li><a href="./ui-tab.html">Tab</a></li>
+                            <li><a href="./ui-typography.html">Typography</a></li>
+                   
+                            <li><a href="./uc-nestedable.html">Nestedable</a></li>
+                            <li><a href="./uc-noui-slider.html">Noui Slider</a></li>
+                            <li><a href="./uc-sweetalert.html">Sweet Alert</a></li>
+                            <li><a href="./uc-toastr.html">Toastr</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="widgets.html" aria-expanded="false">
+                            <i class="icon-badge menu-icon"></i><span class="nav-text">Widget</span>
+                        </a>
+                    </li>
+                    <li class="nav-label">Forms</li>
+                    <li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-note menu-icon"></i><span class="nav-text">Apply for Finanical Assistance under National Fund</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="./form-basic.html">Organizing Exhibititons/workshops to showcase the products made by the Pwds</a></li>
+                            <li><a href="./form-validation.html">Form Validation</a></li>
+                            <li><a href="./form-step.html">Step Form</a></li>
+                            <li><a href="./form-editor.html">Editor</a></li>
+                            <li><a href="./form-picker.html">Picker</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-label">Table</li>
+                    <li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-menu menu-icon"></i><span class="nav-text">Table</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="./table-basic.html" aria-expanded="false">Basic Table</a></li>
+                            <li><a href="./table-datatable.html" aria-expanded="false">Data Table</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-label">Pages</li>
+                    <li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-notebook menu-icon"></i><span class="nav-text">Pages</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a href="./page-login.html">Login</a></li>
+                            <li><a href="./page-register.html">Register</a></li>
+                            <li><a href="./page-lock.html">Lock Screen</a></li>
+                            <li><a class="has-arrow" href="javascript:void()" aria-expanded="false">Error</a>
+                                <ul aria-expanded="false">
+                                    <li><a href="./page-error-404.html">Error 404</a></li>
+                                    <li><a href="./page-error-403.html">Error 403</a></li>
+                                    <li><a href="./page-error-400.html">Error 400</a></li>
+                                    <li><a href="./page-error-500.html">Error 500</a></li>
+                                    <li><a href="./page-error-503.html">Error 503</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        -->
+					</li>
+				</ul>
+			</div>
+		</div>
+		<!--**********************************
+            Sidebar end
+        ***********************************-->
+
+		<!--**********************************
+            Content body start
+        ***********************************-->
+		<div class="content-body">
+
+			<div class="container-fluid mt-3">
+
+
+
+				<main id="content" layout:fragment="content">MAIN</main>
+			</div>
+			<!-- #/ container -->
+		</div>
+		<!--**********************************
+            Content body end
+        ***********************************-->
+
+
+		<!--**********************************
+            Footer start
+        ***********************************-->
+		<div class="footer">
+			<div class="copyright">
+				<p>Copyright &copy; Designed & Developed by <a href="https://themeforest.net/user/quixlab"></a> 2024</p>
+			</div>
+		</div>
+		<!--**********************************
+            Footer end
+        ***********************************-->
+	</div>
+	<!--**********************************
+        Main wrapper end
+    ***********************************-->
+
+	<!--**********************************
+        Scripts
+    ***********************************-->
+
+	<script>
+		
+		
+		
+		
+		
+		
+		
+		function handleRadioChange(radio) {
+			// Check which radio button is selected
+			if (radio.checked) {
+				const selectedOption = radio.value;
+
+				// Perform AJAX request based on the selected option
+				const xhr = new XMLHttpRequest();
+				xhr.onreadystatechange = function () {
+					if (xhr.readyState === XMLHttpRequest.DONE) {
+						if (xhr.status === 200) {
+							// Request successful, update the resultDiv with response
+							const response = xhr.responseText;
+							const resultDiv = document.getElementById('resultDiv');
+							resultDiv.innerHTML = response;
+							resultDiv.style.display = 'block'; // Show the div
+						} else {
+							// Request failed, handle error
+							console.error('Error fetching data:', xhr.status);
+						}
+					}
+				};
+
+				// Define the URL to fetch data based on the selected option
+				let url;
+				if (selectedOption === 'option1') {
+					url = 'url_to_fetch_option1_data'; // Replace with actual URL
+				} else if (selectedOption === 'option2') {
+					url = 'url_to_fetch_option2_data'; // Replace with actual URL
+				}
+
+				// Make the AJAX GET request
+				xhr.open('GET', url, true);
+				xhr.send();
+			}
+		}
+	</script>
+
+
+	<script>
+		const fields = [
+			{
+				input: document.getElementById('studentName'),
+				error: document.getElementById('studentNameError'),
+				pattern: /^[a-zA-Z\s]+$/
+			},
+			{
+				input: document.getElementById('orgType'),
+				error: document.getElementById('orgTypeError'),
+				pattern: /^[a-zA-Z\s]+$/
+			},
+
+			{
+				input: document.getElementById('orgplaceofEvent'),
+				error: document.getElementById('orgplaceofEventError'),
+				pattern: /^[a-zA-Z\s]+$/
+			},
+
+			{
+				input: document.getElementById('orgMobileNumber'),
+				error: document.getElementById('orgMobileNumberError'),
+				pattern: /^[6-9][0-9]*$/
+			},
+			{
+				input: document.getElementById('nameofSpecialschool'),
+				error: document.getElementById('nameofSpecialschoolError'),
+				pattern: /^[a-zA-Z\s]+$/
+			},
+
+			{
+				input: document.getElementById('typeofSschool'),
+				error: document.getElementById('typeofSschoolError'),
+				pattern: /^[a-zA-Z\s]+$/
+			},
+			{
+				input: document.getElementById('nodalName'),
+				error: document.getElementById('nodalNameError'),
+				pattern: /^[a-zA-Z\s]+$/
+			},
+
+
+			{
+				input: document.getElementById('noofstudentDisabilities'),
+				error: document.getElementById('noofstudentDisabilitiesError'),
+				pattern: /^[0-9]*$/
+			},
+			{
+				input: document.getElementById('noofstudentPassed10'),
+				error: document.getElementById('noofstudentPassed10Error'),
+				pattern: /^[0-9]*$/
+			},
+
+			{
+				input: document.getElementById('nodalMobile'),
+				error: document.getElementById('nodalMobileError'),
+				pattern: /^[6-9][0-9]*$/
+			}
+		];
+
+		fields.forEach(field => {
+			field.input.addEventListener('input', function () {
+				if (field.input.value && !field.pattern.test(field.input.value)) {
+					field.error.style.display = 'inline';
+					field.input.value = '';
+				} else {
+					field.error.style.display = 'none';
+				}
+			});
+		});
+
+
+
+		document.getElementById('nodalEmail').addEventListener('input', function (event) {
+			const emailInput = event.target;
+			const emailError = document.getElementById('emailError');
+			const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+			if (emailInput.value && !emailPattern.test(emailInput.value)) {
+				emailError.style.display = 'inline';
+				emailInput.classList.add('invalid');
+				emailInput.classList.remove('valid');
+			} else {
+				emailError.style.display = 'none';
+				emailInput.classList.add('valid');
+				emailInput.classList.remove('invalid');
+			}
+		});
+
+
+		document.getElementById('nodalAddress').addEventListener('input', function (event) {
+			const emailInput = event.target;
+			const emailError = document.getElementById('addressError');
+			const emailPattern = /^[a-zA-Z0-9\s,.'-]{3,}$/;
+
+			if (emailInput.value && !emailPattern.test(emailInput.value)) {
+				emailError.style.display = 'inline';
+				emailInput.classList.add('invalid');
+				emailInput.classList.remove('valid');
+			} else {
+				emailError.style.display = 'none';
+				emailInput.classList.add('valid');
+				emailInput.classList.remove('invalid');
+			}
+		});
+
+
+		function validateDateRange() {
+			const startDateInput = document.getElementById('orgStartevent');
+			const endDateInput = document.getElementById('orgeenddatEevent');
+			const startDate = new Date(startDateInput.value);
+			const endDate = new Date(endDateInput.value);
+			const maxDateDifference = 15; // Maximum allowed days between start and end date
+
+			if (startDateInput.value && endDateInput.value) {
+				const differenceInTime = endDate.getTime() - startDate.getTime();
+				const differenceInDays = differenceInTime / (1000 * 3600 * 24);
+
+				if (differenceInDays > maxDateDifference) {
+					document.getElementById('endDateError').style.display = 'inline';
+				} else {
+					document.getElementById('endDateError').style.display = 'none';
+				}
+			}
+		}
+
+		function validatePhone() {
+			var phoneField = document.getElementById('studentMobile');
+			var errorSpan = document.getElementById('studentmobileError');
+			var phoneValue = phoneField.value.trim();
+
+			// Define a regular expression for validating phone numbers
+			// Example: 10 digits (change this according to your needs)
+			var phonePattern = /^\d{10}$/;
+
+			// Check if the phone number matches the pattern
+			if (!phonePattern.test(phoneValue)) {
+				errorSpan.style.display = 'inline'; // Show error message
+			} else {
+				errorSpan.style.display = 'none'; // Hide error message
+			}
+		}
+
+
+	</script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script>
+		$('#stateSelect').change(function () {
+			var stateId = $(this).val();
+
+			$.ajax({
+				url: '/braille/braille/user/userbyclass/' + stateId,
+				type: 'GET',
+				success: function (response) {
+					// Assuming you have a dropdown for districts with id="districtSelect"
+					$('#studentSelect').empty();
+					$.each(response.array1, function (index, district) {
+
+						if ($('#studentSelect option[value=""]').length === 0) {
+							$('#studentSelect').prepend('<option value="">Choose a student</option>');
+						}
+						$('#studentSelect').append($('<option>').text(district.studentName).val(district.studentId));
+					});
+
+					$('#bookSelect').empty();
+					$.each(response.array2, function (index, district) {
+						var optionText = district.bookName + "( Class:" + district.bookClass + ")";
+						$('#bookSelect').append($('<option>').text(optionText).val(district.bookId));
+					});
+				},
+				error: function () {
+					console.error('Error fetching districts');
+				}
+			});
+		});
+
+
+	</script>
+
+	<script>
+		$(document).ready(function () {
+			
+
+			
+			$('#firstClassSelect, #firstLanguageSelect').on('change', loadBooksForFirstRow);
+
+			$('#myButton').click(function () {
+				var stateId = $(this).val();
+				$.ajax({
+					url: '/braille/braille/user/userbyclass/' + stateId,
+					type: 'GET',
+					success: function (response) {
+						// Assuming you have a dropdown for districts with id="districtSelect"
+						$('#bookSelect_1').empty();
+						$.each(response.array2, function (index, district) {
+							var optionText = district.bookName + "( Class:" + district.bookClass + ")";
+							$('#bookSelect_1').append($('<option>').text(optionText).val(district.bookId));
+						});
+					},
+					error: function () {
+						console.error('Error fetching districts');
+					}
+				});
+			});
+
+		});
+
+
+
+		function loadBooksForFirstRow() {
+			var classId = $('#firstClassSelect').val();
+			var language = $('#firstLanguageSelect').val();
+			var bookSelect = $('#bookSelect');
+
+			if (classId && language && classId !== 'not choose') {
+				$.ajax({
+					url: '/braille/braille/individualuser/bookbyLanaguage/' + language + '/' + classId,
+					type: 'GET',
+					success: function (response) {
+						bookSelect.empty();
+
+
+						$.each(response, function (index, book) {
+							var optionText = book.bookName + " (Class: " + book.bookClass + ")";
+							bookSelect.append($('<option>').text(optionText).val(book.bookId));
+						});
+					},
+					error: function () {
+						console.error('Error fetching books for the first row');
+					}
+				});
+			}
+		}
+
+
+
+
+		$(document).on('change', '.classSelect, .languageSelect', function () {
+			// Get the closest row for the selected class and language in the same row
+			var currentRow = $(this).closest('tr');
+			var classId = currentRow.find('.classSelect').val();
+			var language = currentRow.find('.languageSelect').val();
+			var bookSelect = currentRow.find('.bookSelect'); // Select specific bookSelect for this row
+
+			// AJAX request to fetch books based on class and language
+			$.ajax({
+				url: '/braille/braille/individualuser/bookbyLanaguage/' + language + '/' + classId,
+				type: 'GET',
+				success: function (response) {
+					bookSelect.empty();
+
+					// Populate bookSelect with options
+					$.each(response, function (index, book) {
+						var optionText = book.bookName + " (Class: " + book.bookClass + ")";
+						bookSelect.append($('<option>').text(optionText).val(book.bookId));
+					});
+				},
+				error: function () {
+					console.error('Error fetching books');
+				}
+			});
+		});
+
+
+		function submitForm1() {
+			// Capture input values
+			var studentUDID = $("#studentUDID").val();
+			var studentDob = $("#dob").val();
+			const currentYear = new Date().getFullYear();
+			const dateOfBirth = new Date(studentDob);
+			//validating age it should be below 35 years 
+			const today = new Date();
+			// Calculate the difference in years, months, and days
+			let ageYears = today.getFullYear() - dateOfBirth.getFullYear();
+			let ageMonths = today.getMonth() - dateOfBirth.getMonth();
+			let ageDays = today.getDate() - dateOfBirth.getDate();
+
+			// Adjust for negative months or days (birthday not reached this year)
+			if (ageMonths < 0 || (ageMonths === 0 && ageDays < 0)) {
+				ageYears--; // Reduce the year count
+			}
+
+			// Validate that the UDID field is also filled
+			if (!studentUDID || studentUDID.length < 18 || studentUDID.length > 23) {
+				showMessageBox("Please enter a valid UDID number before selecting DOB.");
+				return;
+			}
+			else if (!studentDob) {
+				showMessageBox("Please enter a valid Date of Birth");
+				return;
+			}
+
+			else if (ageYears > 35 || (ageYears === 35 && (ageMonths > 0 || ageDays > 0))) {
+				showMessageBox("Please enter a valid Date of Birth below 35 year");
+				return;
+			}
+
+			// AJAX request to backend
+			$.ajax({
+				url: '/braille/braille/user/getStudentDataByUdidNoAndDod', // Backend endpoint
+				type: 'POST',
+				contentType: 'application/json',
+				data: JSON.stringify({
+					studentUDID: studentUDID,
+					studentDob: studentDob
+				}),
+				success: function (responseText) {
+
+				   try {
+					
+					if (responseText.message != 'already exist') {
+
+						const response = JSON.parse(responseText);
+						
+
+						if (!response.result) {
+							showMessageBox(response.message);
+							return;
+						}
+						const disabilityType = response.result.disability_type;
+
+						// Check disability type
+						const validDisabilities = ['Low Vision', 'Blindness'];
+						let disabilities = disabilityType.includes(",")
+							? disabilityType.split(",").map(d => d.trim())
+							: [disabilityType.trim()];
+
+						const isValidDisability = disabilities.some(d => validDisabilities.includes(d));	
+						
+						if (isValidDisability) {
+
+						   //showing second form 
+						   document.getElementById('form2').style.display = 'block';
+
+						   //hiding first form 
+						   document.getElementById('form1').style.display = 'none';
+
+						   //putting data into new form for verify
+						   document.getElementById('studentName').value = response.result.fullname;
+						   document.getElementById('studentName').readOnly = true;
+						   document.getElementById('studentMobile').value = response.result.mobile_number;
+						   document.getElementById('studentMobile').readOnly = true;
+						   document.getElementById('typeofDisability').value = response.result.disability_type;
+						   document.getElementById('typeofDisability').readOnly = true;
+						   document.getElementById('udid').value = response.result.udid_number;
+						   document.getElementById('udid').readOnly = true;
+						   document.getElementById('studentDob').value = response.result.dob;
+						   document.getElementById('studentDob').readOnly = true;
+					   } else {
+						   alert(disabilityType + " disability type is not included in this scheme.");
+					   }
+					}
+					 else {
+						showMessageBox(responseText.message);
+					}
+
+					} catch (error) {
+						console.error("Error parsing response:", error);
+						showMessageBox("An error occurred while processing the response.");
+					}
+					
+				},
+				error: function (error) {
+					// Handle error response
+					console.log("Error:", error);
+					alert("An error occurred. Please try again.");
+				}
+			});
+		}
+
+
+		// Function to display the custom message box
+		function showMessageBox(message) {
+			// Set the message in the message box
+			document.getElementById('messageText').textContent = message;
+
+			// Display the message box and overlay
+			document.getElementById('customMessageBox').style.display = 'block';
+			document.getElementById('overlay').style.display = 'block';
+		}
+
+		// Function to close the message box
+		function closeMessageBox() {
+			// Hide the message box and overlay
+			document.getElementById('customMessageBox').style.display = 'none';
+			document.getElementById('overlay').style.display = 'none';
+		}
+
+
+
+
+		// Attach the validateUDID function to the input event
+		document.getElementById('studentUDID').addEventListener('input', validateUDID);
+
+		function setDateRange() {
+			var dateField = document.getElementById('dob');
+			var today = new Date();
+
+			var fiveYearsAgo = new Date(today.getFullYear() - 5, today.getMonth(), today.getDate());
+
+			// Format dates as YYYY-MM-DD
+			var maxDate = today.toISOString().split('T')[0];
+			var minDate = fiveYearsAgo.toISOString().split('T')[0];
+
+			// Set the min and max attributes of the date input
+			dateField.setAttribute('min', minDate);
+			dateField.setAttribute('maxYear', maxDate);
+
+			// Log the dates to verify
+			console.log('Setting min date to:', minDate);
+			console.log('Setting max date to:', maxDate);
+		}
+
+
+
+		document.addEventListener('DOMContentLoaded', setMinDate);
+
+
+
+
+
+
+
+
+
+
+	</script>
+
+	<script th:src="@{/js/customejs/aadhar.js}"></script>
+	<script th:src="@{/plugins/common/common.min.js}"></script>
+	<script th:src="@{/js/custom.min.js}"></script>
+	<script th:src="@{/js/settings.js}"></script>
+	<script th:src="@{/js/gleek.js}"></script>
+	<script th:src="@{/js/styleSwitcher.js}"></script>
+
+	<!-- Chartjs -->
+	<script th:src="@{/plugins/chart.js/Chart.bundle.min.js}"></script>
+	<!-- Circle progress -->
+	<script th:src="@{/plugins/circle-progress/circle-progress.min.js}"></script>
+	<!-- Datamap -->
+	<script th:src="@{/plugins/d3v3/index.js}"></script>
+	<script th:src="@{/plugins/topojson/topojson.min.js}"></script>
+	<script th:src="@{/plugins/datamaps/datamaps.world.min.js}"></script>
+	<!-- Morrisjs -->
+
+	<!-- Pignose Calender -->
+	<script th:src="@{/plugins/moment/moment.min.js}"></script>
+	<script th:src="@{/plugins/pg-calendar/js/pignose.calendar.min.js}"></script>
+	<!-- ChartistJS -->
+	<script th:src="@{/plugins/chartist/js/chartist.min.js}"></script>
+	<script th:src="@{/plugins/chartist-plugin-tooltips/js/chartist-plugin-tooltip.min.js}"></script>
+
+	<script th:src="@{/plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{/plugins/jquery-validation/jquery.validate.min.js}"></script>
+	<script th:src="@{/js/plugins-init/jquery-steps-init.js}"></script>
+
+	<script th:src="@{/js/dashboard/dashboard-1.js}"></script>
+
+</body>
+
+</html>

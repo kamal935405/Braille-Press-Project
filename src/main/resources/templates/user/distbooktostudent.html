@@ -1,0 +1,326 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayout}">
+
+<head>
+	<title>Dashboard </title>
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script th:src="@{../js/customejs/fresh_online_application_form.js}"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+		<!-- row -->
+
+		<div class="container-fluid">
+			<div class="card">
+				<div class="card-body" style=" padding: 0.0rem 1.81rem;">
+					<div class="row">
+
+						<div class="col-md-12">
+
+							<form id="fershPartAForm" th:action="@{/braille/user/save-studentdis-form}"
+								th:object="${distsDTO}" method="POST" class="step-form-horizontal"
+								enctype="multipart/form-data">
+								<h3 class="text-center mb-4 mt-4">Distribute books to student </h3>
+
+								<hr style="width:100%;text-align:left;margin-left:0">
+								<section>
+									<h1 style="text-align: center; color: blue;"> </h1>
+									<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Class<span
+														style="color: red;">*</span></label>
+												<select id="stateSelect" name="stateSelect" class="form-control">
+													<option value="not choose">Choose Class</option>
+													<option th:each="row : ${classlist}" th:value="${row.classId}"
+														th:text="${row.classType}"></option>
+												</select>
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Student<span
+														style="color: red;">*</span>
+												</label>
+
+												<select id="studentSelect" th:field="*{studentId}" name="studentSelect"
+													class="form-control" onchange="updateBooksByStudent(this.value)">
+													<!--<option value="">Choose a student</option>-->
+													<option th:each="row : ${studList}" th:value="${row.studentId}"
+														th:text="${row.studentName}"></option>
+												</select>
+
+											</div>
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-12">
+													<table id="myTable" width="100%">
+														<thead>
+															<tr>
+
+																<th>Books Name</th>
+															</tr>
+														</thead>
+														<tbody>
+															<tr>
+																<td><select id="bookSelect"
+																		th:field="*{distStudentList[0].bookmaster.bookId}"
+																		class="form-control">
+																	</select>
+																</td>
+															</tr>
+
+															<script>
+																var student;
+																function updateBooksByStudent(studentId) {
+																	this.putTotalBooksBeforeStudentSelect()
+																		.then(() => {
+																			if (studentId) {
+																				this.student = studentId;
+																				$.ajax({
+																					url: '/braille/braille/user/updateBooksByStudent/' + studentId,
+																					method: 'GET',
+																					success: function (response) {
+
+																						console.log(response);
+																						const dropdown = $('#bookSelect');
+																						dropdown.find('option').each(function () {
+																							const optionValue = $(this).val();
+																							if (response.includes(parseInt(optionValue))) {
+																								$(this).remove();
+																							}
+																						});
+																						
+																						checkBooksDropdown();
+																					},
+																					error: function () {
+																						console.error('Error fetching student data');
+																					}
+																				});
+																			}
+																		})
+																		.catch(error => {
+																			console.error("Error in putTotalBooksBeforeStudentSelect", error);
+																		});
+																}
+
+
+												
+																function putTotalBooksBeforeStudentSelect() {
+
+																	return new Promise((resolve, reject) => {
+																		try {
+																			var stateId = document.getElementById("stateSelect").value;
+
+																			$.ajax({
+																				url: '/braille/braille/user/userbyclass/' + stateId,
+																				type: 'GET',
+																				success: function (response) {
+																					// Assuming you have a dropdown for districts with id="districtSelect"
+																					//$('#studentSelect').empty();
+																					//$.each(response.array1, function (index, district) {
+//
+																					//	if ($('#studentSelect option[value=""]').length === 0) {
+																					//		$('#studentSelect').prepend('<option value="">Choose a student</option>');
+																					//	}
+																					//	$('#studentSelect').append($('<option>').text(district.studentName).val(district.studentId));
+																					//});
+
+																					$('#bookSelect').empty();
+																					$.each(response.array2, function (index, district) {
+																						var optionText = district.bookName + "( Class:" + district.bookClass + ")";
+																						$('#bookSelect').append($('<option>').text(optionText).val(district.bookId));
+																					});
+																				},
+																				error: function () {
+																					console.error('Error fetching districts');
+																				}
+																			});
+																			setTimeout(() => {
+																				// After operation completes, resolve the Promise
+																				console.log("Total books calculated successfully");
+																				resolve();
+																			}, 100); 
+																		} catch (error) {
+																			reject(error); 
+																		}
+																	});
+
+
+
+
+
+
+																}
+
+																function updateBooksByStudentAfterAddNewRow(selectElement) {
+																	this.putTotalBooksBeforeStudentSelect()
+																    .then(() => {
+																	if (this.student) {
+																		$.ajax({
+																			url: '/braille/braille/user/updateBooksByStudent/' + student,
+																			type: 'GET',
+																			success: function (response) {
+																				// Remove the dropdown options with book IDs that should not be displayed
+																				selectElement.find('option').each(function () {
+																					const optionValue = $(this).val();
+																					if (response.includes(parseInt(optionValue))) { // Assuming bookId is an integer
+																						$(this).remove();
+																					}
+																				});
+																			},
+																			error: function () {
+																				console.error('Error fetching student data');
+																			}
+																		});
+																	}
+																})
+																.catch(error => {
+																 console.error("Error in putTotalBooksBeforeStudentSelect", error);
+																 });
+
+                                                             }
+
+																let rowIndex = 1;
+
+																function addRow() {
+																	const stataId = document.getElementById("stateSelect").value;
+																	rowIndex++;
+																	const newRow = `
+										        <tr>
+										            <td>
+										                <select id="bookSelect_${rowIndex}" name="distStudentList[${rowIndex}].bookmaster.bookId" class="form-control"></select>
+										            </td>
+										            <td>
+										                <button class="btn btn-primary" onclick="deleteRow(this)" style="margin-left:20px;">Delete</button>
+										            </td>
+										        </tr>`;
+
+																	$('#myTable tbody').append(newRow);
+
+																	$.ajax({
+																		url: '/braille/braille/user/userbyclass/' + stataId,
+																		type: 'GET',
+																		success: function (response) {
+																			// Ensure correct dropdown is selected
+																			const selectElement = $('#bookSelect_' + rowIndex);
+																			selectElement.empty();
+
+																			// Populate the dropdown with new options
+																			$.each(response.array2, function (index, district) {
+																				const optionText = `${district.bookName} (Class: ${district.bookClass})`;
+																				selectElement.append($('<option>').text(optionText).val(district.bookId));
+																			});
+
+																			updateBooksByStudentAfterAddNewRow(selectElement);
+																		},
+																		error: function () {
+																			console.error('Error fetching districts');
+																		}
+																	});
+																}
+
+
+																function deleteRow(btn) {
+																	$(btn).closest('tr').remove();
+																}
+																
+																
+																function checkBooksDropdown() {
+																    const bookSelect = $('#bookSelect');
+																    const myButton = $('#myButton');
+
+																    // If there are no options left in the dropdown, hide the button
+																    if (bookSelect.find('option').length === 0) {
+																        myButton.hide();
+																    } else {
+																        myButton.show(); // Show the button if there are options
+																    }
+																}
+																
+																
+																
+															</script>
+														</tbody>
+													</table>
+													<a id="myButton" href="#" onclick="addRow();return false;"
+														class="btn btn-primary" style="margin-top:20px;">Add More</a>
+												</div>
+											</div>
+										</div>
+									</div>
+
+
+						</div>
+
+					</div>
+					<div class="row" style="margin-bottom: 50px; text-align: center; margin-top: 30px;">
+						<div class="col-4"></div>
+						<div class="col-4">
+							<button type="submit" th:field="*{Status}" th:name="Status" value="draft"
+								class="btn btn-primary" style="margin-left: 30px;">Submit</button>
+						</div>
+						<div class="col-4"></div>
+						</section>
+					</div>
+
+
+					</form>
+				</div>
+
+
+				<!--============================================================ PART A END =====================================================================================================-->
+
+			</div>
+
+		</div>
+	</div>
+	</div>
+
+	</div>
+
+	<script>
+
+
+
+
+
+
+
+
+		document.querySelectorAll('button[type="submit"]').forEach(button => {
+			button.addEventListener('click', function () {
+				document.getElementById('submissionForm').action = '/submit-' + this.value;
+			});
+		});
+	</script>
+
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+
+
+</body>
+
+</html>

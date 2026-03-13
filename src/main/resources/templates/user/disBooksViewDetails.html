@@ -1,0 +1,159 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayoutind}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script th:src="@{../js/customejs/fresh_online_application_form.js}"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<style>
+        .card-body {
+            padding: 20px;
+        }
+        .table {
+            margin-top: 20px;
+        }
+        .table th {
+            background-color: #f8f9fa;
+            color: #343a40;
+            font-weight: bold;
+            text-align: left;
+        }
+        .table td {
+            vertical-align: middle;
+        }
+        .table-bordered {
+            border: 1px solid #dee2e6;
+        }
+        .table-bordered th, .table-bordered td {
+            border: 1px solid #dee2e6;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+		<!-- row -->
+
+		<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="card-title">Distribution Details</h1>
+
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Order ID</th>
+                                <td th:text="${dist.orderId}"></td>
+                            </tr>
+                            <tr>
+                                <th>Braille Press ID</th>
+                                <td th:text="${dist.braillepressId}"></td>
+                            </tr>
+                            <tr>
+                                <th>Year</th>
+                                <td th:text="${dist.year}"></td>
+                            </tr>
+                            <tr>
+                                <th>School Name</th>
+                                <td th:text="${dist.school.nameofSchool}"></td>
+                            </tr>
+                            <tr>
+                                <th>District Name</th>
+                                <td th:text="${dist.school.districtName}"></td>
+                            </tr>
+                            <tr>
+                                <th>State Name</th>
+                                <td th:text="${dist.school.stateName}"></td>
+                            </tr>
+                            <tr>
+                                <th>Contact Person</th>
+                                <td th:text="${dist.school.contactPerson}"></td>
+                            </tr>
+                            <tr>
+                                <th>Mobile Number</th>
+                                <td th:text="${dist.school.mobileNumber}"></td>
+                            </tr>
+                            <tr>
+                                <th>Email ID</th>
+                                <td th:text="${dist.school.emailId}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    
+                    
+                    
+                    <h1 class="card-title">Books Details</h1>
+
+                    <table class="table table-bordered">
+						<thead>
+							<tr>
+								<th>Book Name</th>
+								<th>Quantity</th>
+								<th>Book Class</th>
+								<th>Book Language</th>
+								<th>Book No. of Pages</th>
+						
+						
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="dist : ${dookDetails}">
+						
+								<td th:text="${dist.bookmaster.bookName}"></td>
+								<td th:text="${dist.Quantity}"></td>
+								<td th:text="${dist.bookmaster.bookClass}"></td>
+								<td th:text="${dist.bookmaster.bookLanguage}"></td>
+								<td th:text="${dist.bookmaster.booknoofPage}"></td>
+							</tr>
+						</tbody>
+						</table>
+                    
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+	</div>
+
+
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+
+
+</body>
+
+</html>

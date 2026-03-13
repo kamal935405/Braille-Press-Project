@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    
+    <!-- theme meta -->
+    <meta name="theme-name" content="quixlab" />
+  
+    <title>Admin Panel</title>
+    <!-- Favicon icon -->
+    <link rel="icon" type="/image/png" sizes="16x16" href="/images/favicon.png">
+    <!-- Pignose Calender -->
+    <link th:href="@{/plugins/pg-calendar/css/pignose.calendar.min.css}" rel="stylesheet">
+    <!-- Chartist -->
+    <link rel="stylesheet" th:href="@{/plugins/chartist/css/chartist.min.css}">
+    <link rel="stylesheet" th:href="@{/plugins/chartist-plugin-tooltips/css/chartist-plugin-tooltip.css}">
+    <!-- Custom Stylesheet -->
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!--*******************
+        Preloader start
+    ********************-->
+    <div id="preloader">
+        <div class="loader">
+            <svg class="circular" viewBox="25 25 50 50">
+                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+            </svg>
+        </div>
+    </div>
+    <!--*******************
+        Preloader end
+    ********************-->
+
+    
+    <!--**********************************
+        Main wrapper start
+    ***********************************-->
+    <div id="main-wrapper">
+
+        <!--**********************************
+            Nav header start
+        ***********************************-->
+      <!--  <div class="nav-header">
+            <div class="brand-logo">
+                <a href="index.html">
+                    <b class="logo-abbr"><img src="images/image2.png" alt=""> </b>
+                    <span class="logo-compact"><img src="./images/logo-compact.png" alt=""></span>
+                    <span class="brand-title">
+                    <h3>  Rehabilitation 
+Council of India </h3>
+                    </span>
+                </a>
+            </div>
+        </div>-->
+        
+        <div class="nav-header">
+            <div style="text-align: center;">
+                <a href="index.html">
+                   <img src="/images/image2.png" alt="" style="width: 35%;">
+                </a>
+            </div>
+        </div>
+        <!--**********************************
+            Nav header end
+        ***********************************-->
+
+        <!--**********************************
+            Header start
+        ***********************************-->
+        <div class="header">    
+            <div class="header-content clearfix">
+                
+                <div class="nav-control">
+                    <div class="hamburger">
+                        <span class="toggle-icon"><i class="icon-menu"></i></span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <ul class="clearfix">
+                      
+                       
+                       
+                        <li class="icons dropdown">
+                            <div class="user-img c-pointer position-relative"   data-toggle="dropdown">
+                                <span class="activity active"></span>
+                                <img src="/images/user/1.png" height="40" width="40" alt="">
+                            </div>
+                            <div class="drop-down dropdown-profile animated fadeIn dropdown-menu">
+                                <div class="dropdown-content-body">
+                                    <ul>
+                                     
+                                    
+                                       <li th:if="${currentUser}">
+        <p th:text="'Logged in as: ' + ${currentUser}"></p>
+    </li>
+    <li th:unless="${currentUser}">
+        <p>Not logged in</p>
+    </li>
+                                     
+                                        <li><a th:href="@{/logout}"><i class="icon-key"></i> <span>Logout</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!--**********************************
+            Header end ti-comment-alt
+        ***********************************-->
+
+        <!--**********************************
+            Sidebar start
+        ***********************************-->
+        <div class="nk-sidebar">           
+            <div class="nk-nav-scroll">
+                <ul class="metismenu" id="menu">
+					
+					
+                    <li class="nav-label"><a th:href="@{/braille/admin/dashboard}">Dashborad</a></li>
+                    <!--<li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-speedometer menu-icon"></i><span class="nav-text">Dashboard</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a th:href="@{/step}">Home 1</a></li>
+                             <li><a href="./index-2.html">Home 2</a></li> 
+                        </ul>
+                    </li>-->
+                            
+                       
+                        <ul aria-expanded="false">
+                          
+                        
+                            <li><a th:href="@{/braille/admin/distbooks}">Distribution Book to School</a></li>
+                            
+                          
+                      <li><a th:href="@{/braille/admin/reportoption}">Report</a></li>
+                   <li><a th:href="@{/braille/admin/studentlist}">Student list</a></li>
+                
+                        </ul>
+                    
+                    
+                     <li class="mega-menu mega-menu-sm">
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-globe-alt menu-icon"></i><span class="nav-text">Masters</span>
+                        </a>
+                        <ul aria-expanded="false">
+                               <li><a th:href="@{/braille/admin/braillepresslist}">Braille Press Master</a></li>
+                           <li><a th:href="@{/braille/admin/bookslist}">Books Master</a></li>
+                           <li><a th:href="@{/braille/admin/schoollist}">Special School Master</a></li>
+                       
+                        </ul>
+                    </li>
+                     
+                </ul>
+               
+            </div>
+        </div>
+        <!--**********************************
+            Sidebar end
+        ***********************************-->
+
+        <!--**********************************
+            Content body start
+        ***********************************-->
+        <div class="content-body">
+
+            <div class="container-fluid mt-3">
+                
+
+                
+                    <main id="content" layout:fragment="content">MAIN</main>
+            </div>
+            <!-- #/ container -->
+        </div>
+        <!--**********************************
+            Content body end
+        ***********************************-->
+        
+        
+        <!--**********************************
+            Footer start
+        ***********************************-->
+        <div class="footer">
+            <div class="copyright">
+                <p>Copyright &copy; Designed & Developed by </p>
+            </div>
+        </div>
+   
+    </div>
+<script>
+			$(document).on('change', '.classSelect, .languageSelect', function() {
+    var classId = $('.classSelect').val();
+        var language = $('.languageSelect').val();
+        
+    $.ajax({
+        url: '/braille/admin/bookbyLanaguage/' + language + '/'+ classId,
+        type: 'GET',
+        success: function(response) {
+            // Assuming you have a dropdown for districts with id="districtSelect"
+            $('#bookSelect').empty();
+            $.each(response, function(index, district) {
+				var optionText = district.bookName + "( Class:"+ district.bookClass+ ")"; 
+                $('#bookSelect').append($('<option>').text(optionText).val(district.bookId));
+            });
+        },
+        error: function() {
+            console.error('Error fetching districts');
+        }
+    });
+});
+
+
+	</script>
+    
+      <script th:src="@{/plugins/common/common.min.js}"></script>
+    <script th:src="@{/js/custom.min.js}"></script>
+    <script th:src="@{/js/settings.js}"></script>
+    <script th:src="@{/js/gleek.js}"></script>
+    <script th:src="@{/js/styleSwitcher.js}"></script>
+
+    <!-- Chartjs -->
+ 
+<script th:src="@{/plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{/plugins/jquery-validation/jquery.validate.min.js}"></script>
+  <script th:src="@{/js/plugins-init/jquery-steps-init.js}"></script>
+
+    <script th:src="@{/js/dashboard/dashboard-1.js}"></script>
+
+
+  <!--  <script src="/js/dashboard/dashboard-1.js"></script>-->
+
+</body>
+
+</html>

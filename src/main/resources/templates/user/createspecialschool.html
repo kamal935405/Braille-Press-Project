@@ -1,0 +1,401 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayout}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+	
+
+ <link th:src="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+
+	<script type="text/javascript" src=" https://code.jquery.com/jquery-3.5.1.js"></script>
+
+
+
+	<script src="../customejs/fresh_online_application_form.js"></script>
+	
+	
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+
+		<div class="row page-titles mx-0">
+			<div class="col p-md-0">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+				</ol>
+			</div>
+		</div>
+		<!-- row -->
+
+
+		<div class="container-fluid">
+			<div class="card">
+				<div class="card-body" style=" padding: 0.0rem 1.81rem;">
+			<div class="row">
+
+				<div class="col-md-12">
+<h4 style="margin-top: 50px;">Strengtherin STEM labs for class XI, XII especially for Blind/Deaf/ID School under National Institue of Open Schooling (NIOS) and CBSR/ICSE and other Central/State School boards</h4>
+					
+						<h3  style="margin-top: 50px;">Basic Details Special School </h3>
+<hr style="width:100%;text-align:left;margin-left:0">				
+					<form  th:action="@{/user/savessform}" th:object="${annexureform2ndDTO}"
+						method="POST"   class="step-form-horizontal"  enctype="multipart/form-data">
+						
+								<section>
+
+									
+									<div class="row">
+										
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Name of Special School*
+													</label>
+												
+							<input type="text" th:name="@{nameofSpecialschool}"   th:field="*{nameofSpecialschool}" class="form-control" placeholder="Name of the Special School" required>
+							
+								  <span style="color: red;" th:if="${#fields.hasErrors('nameofSpecialschool')}" th:errors="*{nameofSpecialschool}"></span>					
+													
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Type of School*
+													</label>
+												<input type="text" th:field="*{typeofSschool}" th:name="@{typeofSschool}" name="typeofSschool" class="form-control"
+													placeholder="" required>
+													
+													<span style="color: red;" th:if="${#fields.hasErrors('typeofSschool')}" th:errors="*{typeofSschool}"></span>	
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Board Affilation
+													<span style="color: red;">*</span></label>
+												<input type="text" th:field="*{boardAffiliation}" id="boardAffiliation" th:name="@{boardAffiliation}"
+													name="motherName" class="form-control" placeholder="" required >
+													<span style="color: red;" th:if="${#fields.hasErrors('boardAffiliation')}" th:errors="*{boardAffiliation}"></span>	
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">If Incluisve school, Total number of students with Disablilities <span style="color: red;">*</span></label></label>
+												<input type="text" th:field="*{noofstudentDisabilities}" id="instituteEmail2" th:name="@{noofstudentDisabilities}" class="form-control"
+													 maxlength="255" name="noofstudentDisabilities" placeholder="" required>
+														<span style="color: red;" th:if="${#fields.hasErrors('noofstudentDisabilities')}" th:errors="*{noofstudentDisabilities}"></span>	
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">No. of Student with Disablitites who passed the 10th standard in previous academic year
+													<span style="color: red;">*</span></label></label>
+												<input type="text"  th:field="*{noofstudentPassed10}"  id="instituteEmail3" th:name="@{noofstudentPassed10}" name="noofstudentPassed10"
+													class="form-control" placeholder=""  maxlength="255" required >
+													
+													<span style="color: red;" th:if="${#fields.hasErrors('noofstudentPassed10')}" th:errors="*{noofstudentPassed10}"></span>	
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Details of the facilities proposed to be created under STEM Lab for 10th & 12th standard
+													<span style="color: red;">*</span></label>
+												<input type="text" th:field="*{detailsstemlabStandard}" id="instituteMobile1" th:name="@{detailsstemlabStandard}" class="form-control" name="detailsstemlabStandard"	placeholder="" >
+											<span  style="color: red;" th:if="${#fields.hasErrors('detailsstemlabStandard')}" th:errors="*{detailsstemlabStandard}"></span>
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">No of student with Disablities registered in 11th  standard (Science Stream PCB/PCM) :
+													<span style="color: red;">*</span></label></label>
+												<input type="text" th:field="*{noofstudentsceienceStream}"  id="instituteMobile2" name="noofstudentsceienceStream" th:name="@{noofstudentsceienceStream}" class="form-control"
+													placeholder="" required>
+													
+													<span style="color: red;" th:if="${#fields.hasErrors('noofstudentsceienceStream')}" th:errors="*{noofstudentsceienceStream}"></span>
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Nodal Officer Name<span style="color: red;">*</span></label>
+												<input type="text" th:field="*{nodalName}"  id="instituteMobile3" th:name="@{nodalName}" name="nodalName"  class="form-control"
+													placeholder="" required>
+													<span style="color: red;" th:if="${#fields.hasErrors('nodalName')}" th:errors="*{nodalName}"></span>
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Nodal officer address
+													<span style="color: red;">*</span></label>
+												<input type="text" th:field="*{nodalAddress}" th:name="@{nodalAddress}" name="nodalAddress"
+													class="form-control" placeholder="" required>
+												<span style="color: red;" th:if="${#fields.hasErrors('nodalAddress')}" th:errors="*{nodalAddress}"></spanstyle="color: red;">	
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Nodal Officer mobile<span style="color: red;">*</span>
+													</label>
+												<input type="text" th:field="*{nodalMobile}" th:name="@{nodalMobile}" class="form-control" name="nodalMobile" placeholder="" required>
+												  <span style="color: red;" th:if="${#fields.hasErrors('nodalMobile')}" th:errors="*{nodalMobile}"></span>					
+											</div>
+										</div>
+										</div>
+										<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Nodal officer email Id * :
+													</label>
+					<input type="email" th:field="*{nodalEmail}" th:name="@{nodalEmail}" class="form-control"  name="nodalEmail" placeholder="" required>
+					 <span style="color: red;" th:if="${#fields.hasErrors('nodalEmail')}" th:errors="*{nodalEmail}"></span>
+											</div>
+										</div>
+										
+										
+											
+										</div>
+										<div class="row">
+<h3  style="margin-top: 50px;">Fund Required </h3>
+<hr style="width:100%;text-align:left;margin-left:0">
+			<div class="col-12">
+	<table id="myTable" width="100%" >
+		<thead>
+		<tr>
+		<th>Description</th>
+		<th>Fund Sought</th>
+		</tr>
+		</thead>
+		<tbody>
+		<tr >
+			<td ><input type="text" th:name="@{individualfundList[0].indivDescription}"  class="form-control" placeholder=" Society Name"  ></td>
+		<td><input type="text"  th:name="@{individualfundList[0].indivfundSought}"  class="form-control" placeholder=" Society Name"  ></td>
+		</tr>
+		
+	    <script>
+        let rowIndex = 0;
+
+        function addRow() {
+            rowIndex++;
+            var newRow = '<tr>' +
+                '<td><input type="text" name="individualfundList[' + rowIndex + '].indivDescription" class="form-control"></td>' +
+                '<td><input type="text" name="individualfundList[' + rowIndex + '].indivfundSought" class="form-control"></td>' +
+                '<td><button onclick="deleteRow(this)">Delete</button></td>' +
+                '</tr>';
+            $('#myTable tbody').append(newRow);
+        }
+
+        function deleteRow(btn) {
+            $(btn).closest('tr').remove();
+        }
+    </script>
+    </tbody>
+	</table>
+	 <a id="myTable" href="#" onclick="addRow();return false;" style="">Add More</a>
+	</div>
+				
+				
+				<h3  style="margin-top: 50px;">Attachment </h3>
+<hr style="width:100%;text-align:left;margin-left:0">					
+<div class="row">
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration Certificate of the School
+ <span style="color: red;">*</span></label>
+														<input type="file"  th:name="@{registrationcFile}" class="form-control" name="registrationcFile" accept="application/pdf" required>
+														<span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+															
+													</div>
+												</div>
+<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Memorandum of Association
+ <span style="color: red;">*</span></label>
+														<input type="file"  th:name="@{memoassocFile_path1}" class="form-control" name="memoassocFile_path1" accept="application/pdf" required>
+														<span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed) </span>
+															
+													</div>
+												</div>
+												
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Affiliation letter of the School</label>
+							<input type="file" th:field="*{affiliationletterFile_path1}" th:name="@{affiliationletterFile_path1}" name="medalSporting"
+															class="form-control"  accept="application/pdf" required ><span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed) </span>
+													</div>
+												</div>
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															UDID Cards and copy of Sstatment of Marks of minumum 10 students with special needs passing class 10th in the Previous year
+ <span style="color: red;">*</span></label>
+														<input type="file"  th:name="@{udidcardFile_path1}" class="form-control"  name="udidcardFile_path1"  accept="application/pdf" required>
+														<span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed) </span>
+														</div>
+												</div>
+
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															UDID Cards of students with disablities in 10th and 12th Standard (Science Stream)</label>
+							<input type="file"  th:name="@{udidcard11th12thFile_path1}" name="udidcard11th12thFile_path1"
+															class="form-control"  accept="application/pdf" required >
+															<span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed) </span>
+															
+																</div>
+												</div>
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Copy of Board Registration of minimum 10 students with disablitites in 11th and 12th Standard (science Stream) 
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{copyboardFile_path1}"
+															class="form-control" name="copyboardFile_path1"  accept="application/pdf" required>
+															<span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed) </span>
+															
+															
+													</div>
+												</div>
+
+												
+											</div>
+										</div>
+									
+
+										<div class="col-lg-6">
+											<div class="form-group">
+
+
+												<input type="checkbox" th:name="@{instituteLegalStatusDoc}" >
+												&nbsp;&nbsp;
+												<label class="form-group" style="font-weight: bold;">I hereby declared that the information and documents provided above is true to the best of knowledge and nothing has been concealed therefrom.</label>
+											</div>
+										</div>
+
+
+									</div>
+									<div class="row" style="margin-bottom: 50px;">
+									<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary" name="Status" value="draft" style="margin-left: 30px;">Save as Draft</button>
+										
+									<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary" name="Status" value="preview" style="margin-left: 30px;">Preview</button>
+										
+										<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary" name="Status" value="submitted" style="margin-left: 30px;">Submit</button>
+							
+</div>
+	</section>
+
+
+								<!-- Start Submit Save Modal-->
+								<div class="modal fade" id="saveModel" data-bs-backdrop="false" tabindex="-1">
+									<div class="modal-dialog modal-dialog-centered">
+										<div class="modal-content">
+											<div class="modal-header">
+												<h5 class="modal-title" style="color:blue;">Save Alert</h5>
+												<button type="button" class="btn-close" onclick="location.href='/login'"
+													data-bs-dismiss="modal" aria-label="Close"></button>
+											</div>
+											<div class="modal-body">
+												<h5 style="color:green ;"> Registration save Successfully!!</h5>
+												<p id="testActvCmpl" class="text-center"></p>
+											</div>
+											<div class="modal-footer">
+												<button type="button" class="btn btn-secondary"
+													onclick="location.href='/login'"
+													data-bs-dismiss="modal">Close</button>
+												<!-- <button type="button" class="btn btn-primary">Save changes</button>-->
+											</div>
+										</div>
+									</div>
+								</div><!-- End Vertically centered Modal-->
+
+
+					</form>
+
+				</div>
+
+
+            <!-- #/ container -->
+        </div>
+
+
+
+
+				<!--============================================================ PART A END =====================================================================================================-->
+	
+				<div id="menu1" class="tab-pane fade">
+					<section>
+
+
+					
+						
+					</section>
+				</div>
+				
+
+
+			</div>
+
+			<section>
+
+			</section>
+</div>
+
+		</div>
+		</div>
+		
+	</div>
+	
+
+
+
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+  
+
+	
+
+
+
+
+</body>
+
+</html>

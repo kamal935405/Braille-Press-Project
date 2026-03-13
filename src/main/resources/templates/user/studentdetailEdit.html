@@ -1,0 +1,274 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayout}">
+<!DOCTYPE html>
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title></title>
+	<!-- Favicon icon -->
+	<link rel="icon" type="image/png" sizes="16x16" href="images/favicon.png">
+	<!-- Custom Stylesheet -->
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+
+
+	<style>
+		.card-body {
+			padding: 20px;
+		}
+
+		.table {
+			margin-top: 20px;
+		}
+
+		.table th {
+			background-color: #f8f9fa;
+			color: #343a40;
+			font-weight: bold;
+			text-align: left;
+		}
+
+		.table td {
+			vertical-align: middle;
+		}
+
+		.table-bordered {
+			border: 1px solid #dee2e6;
+		}
+
+		.table-bordered th,
+		.table-bordered td {
+			border: 1px solid #dee2e6;
+		}
+
+		ul {
+			padding-left: 20px;
+		}
+
+		li {
+			margin-bottom: 5px;
+		}
+
+		.card-title {
+			font-size: 1.5rem;
+			margin-bottom: 1rem;
+			font-weight: bold;
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<!--*******************
+        Preloader start
+    ********************-->
+	<div id="preloader">
+		<div class="loader">
+			<svg class="circular" viewBox="25 25 50 50">
+				<circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+			</svg>
+		</div>
+	</div>
+	<!--*******************
+        Preloader end
+    ********************-->
+
+
+	<!--**********************************
+        Main wrapper start
+    ***********************************-->
+	<div id="main-wrapper">
+
+		<!--**********************************
+            Nav header start
+        ***********************************-->
+		<div class="nav-header">
+			<div class="brand-logo">
+				<a href="index.html">
+					<b class="logo-abbr"><img src="images/logo.png" alt=""> </b>
+					<span class="logo-compact"><img src="./images/logo-compact.png" alt=""></span>
+					<span class="brand-title">
+						<img src="images/logo-text.png" alt="">
+					</span>
+				</a>
+			</div>
+		</div>
+		<!--**********************************
+            Nav header end
+        ***********************************-->
+
+		<!--**********************************
+            Header start
+        ***********************************-->
+		<div class="header">
+			<div class="header-content clearfix">
+
+				<div class="nav-control">
+					<div class="hamburger">
+						<span class="toggle-icon"><i class="icon-menu"></i></span>
+					</div>
+				</div>
+				<div class="header-left">
+					<div class="input-group icons">
+						<div class="input-group-prepend">
+							<span class="input-group-text bg-transparent border-0 pr-2 pr-sm-3" id="basic-addon1"><i
+									class="mdi mdi-magnify"></i></span>
+						</div>
+						<input type="search" class="form-control" placeholder="Search Dashboard"
+							aria-label="Search Dashboard">
+						<div class="drop-down   d-md-none">
+							<form action="#">
+								<input type="text" class="form-control" placeholder="Search">
+							</form>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<div class="content-body">
+			<div layout:fragment="content">
+
+				<!-- Main container start -->
+				<div class="container-fluid">
+
+
+
+					<div class="card">
+						<div class="card-body">
+							<div class="active-member">
+								<h3 class="text-center mb-4 " style="font-weight: bold;">Update Student Details</h3>
+								<hr>
+								<form th:action="@{/braille/user/updateStudent}" th:object="${studentDto}" method="post">
+
+									<section>
+									    <div class="row">
+									        <!-- Student Name -->
+									        <div class="col-lg-6">
+									            <div class="form-group">
+									                <label for="studentName" style="font-weight: bold;">Name</label>
+									                <input type="text" id="studentName" th:name="@{studentName}" th:field="*{studentName}" 
+									                       class="form-control" readonly placeholder="Enter Student Name" required>
+									            </div>
+									        </div>
+
+									        <!-- Class Selection -->
+									        <div class="col-lg-6">
+									            <div class="form-group">
+									                <label for="classId" style="font-weight: bold;">Class <span style="color: red;">*</span></label>
+									                <select id="classId" name="classId" th:field="*{classId}" class="form-control" required>
+									                    <option value="" disabled selected>Select a class</option>
+									                    <option th:each="result : ${classList}" th:value="${result.classId}" th:text="${result.classType}"></option>
+									                </select>
+									            </div>
+									        </div>
+									    </div>
+
+									    <div class="row">
+									        <!-- UDID Number -->
+									        <div class="col-lg-6">
+									            <div class="form-group">
+									                <label for="udid" style="font-weight: bold;">UDID No.</label>
+									                <input type="text" id="udid" name="studentUDID" th:field="*{studentUDID}" 
+									                       class="form-control" title="UDID must be between 18 and 23 digits" readonly>
+									            </div>
+									        </div>
+
+									        <!-- Date of Birth -->
+									        <div class="col-lg-6">
+									            <div class="form-group">
+									                <label for="studentDob" style="font-weight: bold;">DOB</label>
+									                <input type="date" id="studentDob" name="studentDob" th:field="*{studentDob}" 
+									                       class="form-control" readonly>
+									            </div>
+									        </div>
+									    </div>
+
+									    <div class="row">
+									        <!-- Disabilities -->
+									        <div class="col-lg-6">
+									            <div class="form-group">
+									                <label for="typeofDisability" style="font-weight: bold;">Disabilities</label>
+									                <input type="text" id="typeofDisability" th:name="@{typeofDisability}" th:field="*{typeofDisability}" 
+									                       class="form-control" placeholder="Enter Disability Type" readonly>
+									            </div>
+									        </div>
+
+									        <!-- Aadhaar Number -->
+									        <div class="col-lg-6">
+									            <div class="form-group">
+									                <label for="aadhaar_number" style="font-weight: bold;">Aadhaar No.</label>
+									                <input type="text" id="aadhaar_number" th:name="@{studentaadhaarNo}" th:field="*{studentaadhaarNo}" 
+									                       class="form-control" placeholder="Enter Aadhaar Number" maxlength="12">
+									                <span class="error" id="studentAadhar">Please enter a valid Aadhaar Number.</span>
+									            </div>
+									        </div>
+									    </div>
+
+									    <div class="row">
+									        <!-- Mobile Number -->
+									        <div class="col-lg-6">
+									            <div class="form-group">
+									                <label for="studentMobile" style="font-weight: bold;">Mobile No <span style="color: red;">*</span></label>
+									                <input type="text" id="studentMobile" th:name="@{studentmobileNo}" th:field="*{studentmobileNo}" 
+									                       class="form-control" placeholder="Enter Mobile Number" onkeyup="validatePhone()" required>
+									                <span class="error" id="studentmobileError">Please enter a valid Mobile Number.</span>
+									            </div>
+									        </div>
+
+									        <!-- Year Selection -->
+									        <div class="col-lg-6">
+									            <div class="form-group">
+									                <label for="studentYear" style="font-weight: bold;">Year <span style="color: red;">*</span></label>
+									                <select id="studentYear" th:name="@{studentYear}" th:field="*{studentYear}" class="form-control" required>
+									                    <option value="" disabled selected>Select a year</option>
+									                    <option value="2024-25">2024-25</option>
+									                    <option value="2025-26">2025-26</option>
+									                    <option value="2026-27">2026-27</option>
+									                    <option value="2027-28">2027-28</option>
+									                    <option value="2028-29">2028-29</option>
+									                </select>
+									            </div>
+									        </div>
+
+									        <!-- Hidden Student ID -->
+									        <input type="hidden" th:field="*{studentId}" th:name="@{studentId}">
+									    </div>
+
+									    <!-- Submit Button -->
+									    <div class="row" style="margin-top: 30px;">
+									        <div class="col-lg-12 text-center">
+									            <input type="submit" value="Submit" class="btn btn-primary">
+									        </div>
+									    </div>
+									</section>
+
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Main container close       -->
+
+
+
+			<!--**********************************
+        Main wrapper end
+    ***********************************-->
+
+			<!--**********************************
+        Scripts
+    ***********************************-->
+			<script src="plugins/common/common.min.js"></script>
+			<script src="js/custom.min.js"></script>
+			<script src="js/settings.js"></script>
+			<script src="js/gleek.js"></script>
+			<script src="js/styleSwitcher.js"></script>
+
+</body>
+
+</html>

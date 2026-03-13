@@ -1,0 +1,579 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayoutind}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+
+
+
+	<script type="text/javascript" src=" https://code.jquery.com/jquery-3.5.1.js"></script>
+
+
+	<script th:src="@{../js/customejs/fresh_online_application_form.js}"></script>
+
+	
+	
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+
+		<div class="row page-titles mx-0">
+			<div class="col p-md-0">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+				</ol>
+			</div>
+		</div>
+		<!-- row -->
+
+		<div class="container-fluid">
+			<div class="card">
+                            <div class="card-body" style="padding: 1.88rem 1.81rem;">
+			<div class="row">
+
+				<div class="col-md-12">
+
+					
+					<form action="#"  id="fershPartAForm" th:action="@{/individualuser/savepwdform}" th:object="${annexureform3rdDTO}"
+						method="POST"   class="step-form-horizontal"  enctype="multipart/form-data">
+						
+						<div class="row">
+							
+						</div>
+								<section>
+									<h3>Basic Details of Pwd</h3>
+									<hr style="width:100%;text-align:left;margin-left:0">
+<div class="row">
+	<div class="col-6">
+		<option>Financial assistance  for</option>
+	<select class="form-control" name="fundrequriedFor" th:name="@{fundrequriedFor}">
+		<option value="0">Select option</option>
+		<option value="5">Participating in National/Internation events related to (Sports/Fine Arts/Music/Dance/Film/Theater/Literature )</option>
+		<option value="6">Customize mobility equipments to person with high support needs</option>
+		<option value="7">Persenting research papers in international conferences/seminars/symphosia/workshops Person with benchmar disabilities, who have excelled in academic.</option>
+		
+		
+	</select>
+	</div>
+	<div class="col-6">
+		<label>Financial Year:</label>
+		<input type="text" value="2024" th:name="@{finYear}" name="finYear" class="form-control" readonly>
+	</div>
+</div>
+									
+									<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Applicant's Name<span
+														style="color: red;">*</span></label>
+							<input type="text" th:field="*{nameApplicant}" th:name="@{nameApplicant}" name="nameApplicant" class="form-control" placeholder="Applicant name"  required>
+								  <span th:if="${#fields.hasErrors('nameApplicant')}" th:errors="*{nameApplicant}" style="color: red;"></span>					
+													
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Father's Name<span
+														style="color: red;">*</span>
+													</label>
+												<input type="text" th:field="*{fatherName}" th:name="@{fatherName}" name="fatherName" class="form-control"
+													placeholder="father Name" required>
+													
+													<span th:if="${#fields.hasErrors('fatherName')}" th:errors="*{fatherName}" style="color: red;"></span>	
+											</div>
+										</div>
+										</div>
+										<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Mother's Name
+													<span style="color: red;">*</span></label>
+												<input type="text" id="motherName" th:name="@{motherName}"
+													name="motherName" th:field="*{motherName}" class="form-control" placeholder="Mother Name"  required>
+													<span th:if="${#fields.hasErrors('motherName')}" th:errors="*{motherName}" style="color: red;"></span>	
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Date of Birth<span style="color: red;">*</span>
+													</label>
+												<input type="date" th:field="*{Dob}" th:name="@{Dob}" class="form-control"
+													placeholder="Email 2"  maxlength="255" name="Dob" required>
+														<span th:if="${#fields.hasErrors('Dob')}" th:errors="*{Dob}" style="color: red;"></span>	
+											</div>
+										</div>
+										</div>
+										<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Gender<span style="color: red;">*</span>
+													</label>
+											Male<input type="radio" value="M" name="gender" the:field="*{Gender}" th:name="@{Gender}"  class="form-radio">
+											Female<input type="radio" value="F" name="gender" the:field="*{Gender}" th:name="@{Gender}" class="form-radio">
+											Transgender<input type="radio" value="T" name="gender" the:field="*{Gender}" th:name="@{Gender}"  class="form-radio">
+											<span th:if="${#fields.hasErrors('Gender')}" th:errors="*{Gender}" style="color: red;"></span>	
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Address:
+													<span style="color: red;">*</span></label>
+												<input th:field="*{Address}" type="text"  th:name="@{Address}" class="form-control" name="Address"	placeholder="Address" required>
+											<span th:if="${#fields.hasErrors('Address')}" th:errors="*{Address}" style="color: red;"></span>	
+											</div>
+										</div>
+										</div>
+										</div>
+										<div class="row">
+											<div class="col-lg-6">
+											<div class="form-group">
+												
+												<tr th:each="item : ${listofapporg}">
+                                                <td th:text="${item.orgappID}"></td>
+                                                <td li th:text="${item.orgName}"></td> 
+                                                 <td li th:text="${item.orgType}"></td>                                                  </td>
+                                      
+                                                <td class="color-primary"><a  class="nav-link" th:href="@{/user/form1st1/(app1stdetailsId=${item.orgappID})}">View</a></td>
+                                                 
+                                            </tr>
+												<label class="form-group" style="font-weight: bold;">State:
+													<span style="color: red;">*</span></label>
+												<select id="stateSelect" name="stateId" th:field="*{stateId}" class="form-control">
+													
+														<option th:each="row : ${statelist}" th:value="${row.lgdCodeState}" th:text="${row.statesName}" ></option>
+													
+												</select>
+											<span th:if="${#fields.hasErrors('Address')}" th:errors="*{Address}" style="color: red;"></span>	
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">District:
+													<span style="color: red;">*</span></label>
+												<select name="stateId" th:field="*{districtId}">
+													<option value="choose District">Choose District</option> 
+														
+												</select>
+											<span th:if="${#fields.hasErrors('Address')}" th:errors="*{Address}" style="color: red;"></span>	
+											</div>
+										</div>
+											
+										</div>
+										<div class="row">
+											
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Mobile No:<span style="color: red;">*</span>
+													</label>
+												<input type="text" th:field="*{mobileNumber}"  name="mobileNumber" th:name="@{mobileNumber}" class="form-control"
+													placeholder="Mobile no" required>
+												<span th:if="${#fields.hasErrors('mobileNumber')}" th:errors="*{mobileNumber}" style="color: red;"></span>		
+													
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Email Id<span style="color: red;">*</span></label>
+												<input type="email" th:field="*{Email}"  id="instituteMobile3" th:name="@{Email}" name="Email"  class="form-control"
+													placeholder="Email" required>
+													<span th:if="${#fields.hasErrors('Email')}" th:errors="*{Email}" style="color: red;"></span>	
+											</div>
+										</div>
+</div>	<div class="row">
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Aadhar Number
+													</label>
+												<input type="text"  id="aadharnumber"  th:name="@{aadharNumber}" th:field="*{aadharNumber}" name="aadharNumber" class="form-control" >
+													
+													<span th:if="${#fields.hasErrors('aadharNumber')}" th:errors="*{aadharNumber}" style="color: red;"></span>	
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">UDID Number <span style="color: red;">*</span>
+													</label>
+												<input type="text" th:field="*{udidNumber}" th:name="@{udidNumber}"
+													class="form-control" name="udidNumber" >
+													<span th:if="${#fields.hasErrors('udidNumber')}" th:errors="*{udidNumber}" style="color: red;"></span>
+											</div>
+										</div>
+										</div>
+										<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Percentage of Disability <span style="color: red;">*</span>
+													</label>
+					<input type="text" th:name="@{disabilityPercentage}" th:field="*{disabilityPercentage}"
+													class="form-control"  name="disabilityPercentage">
+													
+													<span th:if="${#fields.hasErrors('disabilityPercentage')}" th:errors="*{disabilityPercentage}" style="color: red;"></span>
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Type of Disability
+													<span style="color: red;">*</span></label>
+												<input type="text" th:field="*{typeofDisability}" th:name="@{typeofDisability}" class="form-control"
+													placeholder="Type of Disability" name="typeofDisability" required>
+												<span th:if="${#fields.hasErrors('typeofDisability')}" th:errors="*{typeofDisability}" style="color: red;"></span>	
+											</div>
+										</div>
+										</div>
+										<div class="row">
+										
+											
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Purpose for seeking Financial Assitance
+													</label>
+																								
+												<input type="text" th:name="@{purposequantumfinanceAssistace}" class="form-control"
+													placeholder=" "  th:field="*{purposequantumfinanceAssistace}" required>
+                                             <span th:if="${#fields.hasErrors('purposequantumfinanceAssistace')}" th:errors="*{purposequantumfinanceAssistace}" style="color: red;"></span>	
+
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Level of the event
+													<span style="color: red;">*</span></label>
+												<select class="custom-select" th:name="@{leveloftheEvent}"  th:field="*{leveloftheEvent}" required>
+
+													<option selected value="0">Select option</option>
+													<option value="1" >NA</option>
+													<option value="2" >National</option>
+													<option value="3" >International</option>
+
+												</select>
+											</div>
+										</div>
+										</div>
+										<div class="row">
+
+
+										
+										
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Proposed date of the event<span style="color: red;">*</span>
+													</label>
+												<input type="text" th:field="*{proposedoftheEvent}" th:name="@{proposedoftheEvent}" class="form-control"
+													placeholder="Proposed of the Event" required>
+											<span th:if="${#fields.hasErrors('proposedoftheEvent')}" th:errors="*{proposedoftheEvent}" style="color: red;"></span>			
+													
+											</div>
+										</div>
+											<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Durations of the event<span style="color: red;">*</span>
+													</label>
+												<input type="text" th:name="@{durationoftheEvent}" class="form-control"
+													placeholder="Duration of event" th:field="*{durationoftheEvent}" required>
+												<span th:if="${#fields.hasErrors('durationoftheEvent')}" th:errors="*{durationoftheEvent}" style="color: red;"></span>		
+													
+											</div>
+										</div>
+										</div>
+										<div class="row">
+											
+										
+									
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Whether graded under Ministry of Culture or any other accreditiing/certifying body, if yes, indicate Grade /certifying agency*
+													</label>
+												<input type="text" th:field="*{gradecertifyingAgency}" th:name="@{gradecertifyingAgency}" class="form-control"
+													placeholder="" name="gradecertifyingAgency" required>
+													
+													<span th:if="${#fields.hasErrors('gradecertifyingAgency')}" th:errors="*{gradecertifyingAgency}" style="color: red;"></span>		
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Medals won in Sporting activities/other areas
+													<span style="color: red;">*</span></label>
+												<input type="text" id="inputDistrict" class="form-control" th:field="*{medalswonSporting}"
+													th:name="@{ medalswonSporting}"  name="medalswonSporting" required>
+<span th:if="${#fields.hasErrors('medalswonSporting')}" th:errors="*{medalswonSporting}" style="color: red;"></span>
+																								</div>
+										</div>
+										</div>
+										
+										<div class="row">
+										
+
+										
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Educational Qualifications
+													<span style="color: red;">*</span></label>
+												<input type="text" th:name="@{educationQualification}" class="form-control"
+													placeholder="Education Qualification" th:field="*{educationQualification}" required>
+													<span th:if="${#fields.hasErrors('educationQualification')}" th:errors="*{educationQualification}" ></span>
+											</div>
+										</div>
+</div><div class="row">
+										
+
+										
+
+									
+										</div>
+	<h3  style="margin-top: 50px;">Fund Required </h3>
+<hr style="width:100%;text-align:left;margin-left:0">
+										<div class="row" >
+	<div class="col-12">
+	<table id="myTable" width="100%" >
+		<thead>
+		<tr>
+		<th>Description</th>
+		<th>Fund Sought</th>
+		</tr>
+		</thead>
+		<tbody>
+		<tr >
+			<td ><input type="text" th:name="@{individualfundList[0].indivDescription}"  class="form-control" placeholder=" Society Name"  ></td>
+		<td><input type="text"  th:name="@{individualfundList[0].indivfundSought}"  class="form-control" placeholder=" Society Name"  ></td>
+		</tr>
+		
+	    <script>
+        let rowIndex = 0;
+
+        function addRow() {
+            rowIndex++;
+            var newRow = '<tr>' +
+                '<td><input type="text" name="individualfundList[' + rowIndex + '].indivDescription" class="form-control"></td>' +
+                '<td><input type="text" name="individualfundList[' + rowIndex + '].indivfundSought" class="form-control"></td>' +
+                '<td><button onclick="deleteRow(this)">Delete</button></td>' +
+                '</tr>';
+            $('#myTable tbody').append(newRow);
+        }
+
+        function deleteRow(btn) {
+            $(btn).closest('tr').remove();
+        }
+    </script>
+    </tbody>
+	</table>
+	 <a id="myTable" href="#" onclick="addRow();return false;" style="">Add More</a>
+	</div>
+</div>
+										
+											<h3 style="margin-top: 50px;">Attachment</h3>
+									<hr style="width:100%;text-align:left;margin-left:0">
+										<div class="row">
+											
+												<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Disability Certificate
+												 <span style="color: red;">*</span></label>
+												<input type="file" class="form-control"  id="instituteHeadEmail" name="udidcertificateDisabilitycertificate_path1" th:name="@{udidcertificateDisabilitycertificate_path1}" accept="application/pdf" required  >
+												<span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+													</span>
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Recommendation of the assessment Board 
+
+												 <span style="color: red;">*</span></label>
+												<input type="file" th:name="@{recomassttBoard_path1}"
+													class="form-control" placeholder=" Head  Tel-phone" name="recomassttBoard_path1" accept="application/pdf" required >
+													<span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+													</span>
+											</div>
+										</div>
+
+										<div class="col-lg-6	">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Pan Number 
+													 <span style="color: red;">*</span></label>
+											<input type="file" th:name="@{pancardIimage_path1}" name="pancardIimage_path1"
+													class="form-control" accept="application/pdf" required ><span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+													</span>
+											</div>
+										</div>
+										<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Aaadhar Number
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{aadharnumberFile_path1}"
+															class="form-control" name="aadharnumberFile_path1" >
+															<span class="note" accept="application/pdf"  >
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+													</span>
+													</div>
+												</div>
+</div><div class="row">
+										
+										
+												
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Certificate or Medal won in sporting event or gradation certificate in  respect of fine-arts/performing arts<span style="color: red;">*</span></label>
+							<input type="file" th:name="@{medalSporting_path1}" name="medalSporting_path1"
+															class="form-control"  accept="application/pdf" required ><span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+													</span>
+													</div>
+											
+											</div>
+											<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Copy of Invitaion letter
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{copyofInvitation_path1}" class="form-control"  name="copyofInvitation_path1">
+													<span class="note" accept="application/pdf" required >
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+													</span>
+													</div>
+												</div>
+										</div>
+										
+											<div class="row">
+												
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Quotation with respect of cost customized mobility equipment/Service </label>
+							<input type="file" th:name="@{QuotationsEquipmentServices_path1}" name="QuotationsEquipmentServices_path1"
+															class="form-control" accept="application/pdf"   ><span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+													</span>
+													</div>
+												</div>
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															A Certificate stating that financial assitance has not been obtianed from any other source for the same purpose 
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{certificatestatingFa_path1}"
+															class="form-control" name="certificatestatingFa_path1" >
+															<span class="note" accept="application/pdf" required >
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+													</span>
+													</div>
+												</div>
+											</div>
+										
+										
+											<div class="row">
+												
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Any other relevant infromation related to the proposal</label>
+							<input type="file" th:name="@{anyotherDoc_path1}" name="anyotherDoc_path1"
+															class="form-control" placeholder="  " accept="application/pdf"  >
+															<div class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </div>
+													</div>
+													</div>
+													
+												
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Income Certificate 
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{incomeCertificate_path1}"
+															class="form-control" name="incomeCertificate_path1"  accept="application/pdf"  required><span class="note">
+                                                                    (Only PDF with size maximum 2 MB allowed)                                                                </span>
+													</span>
+													</div>
+												</div></div>
+											</div>
+											
+											
+										
+									<div class="row">
+
+										<div class="col-lg-12">
+											<div class="form-group">
+
+
+												<input type="checkbox" required>
+												&nbsp;&nbsp;
+												<label class="form-group" style="font-weight: bold;">I hereby declared that the information and documents provided above is true to the best of knowledge and nothing has been concealed therefrom.</label>
+											</div>
+										</div>
+
+
+
+									</div>
+									
+										</section>
+
+</div>
+								<!-- Start Submit Save Modal-->
+							<div class="row">
+										
+										<div class="col-lg-12">
+										<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary" name="inStatus" value="draft"> Save as Draft</button>
+										
+										<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary" name="inStatus" value="preview">Preview </button>
+										
+										<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary" name="inStatus" value="submitted">Submit</button>
+								
+
+</div>
+</div>
+
+
+					</form>
+
+				
+
+				<!--============================================================ PART A END =====================================================================================================-->
+	
+			</div>
+</div>
+			</div>
+
+			
+
+		</div>
+		
+		
+	</div>
+	
+		<script th:src="@{../js/customjs/veroff.js}"></script>
+   
+
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+</body>
+</html>

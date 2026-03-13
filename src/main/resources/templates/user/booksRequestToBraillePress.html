@@ -1,0 +1,235 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayout}">
+
+<head>
+	<title>Dashboard </title>
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script th:src="@{../js/customejs/fresh_online_application_form.js}"></script>
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+	
+	
+		<!-- row -->
+	
+		<div class="container-fluid">
+			<div class="card">
+				<div class="card-body" style=" padding: 0.0rem 1.81rem;">
+					<div class="row">
+						<div class="col-md-12">
+							<form th:action="@{/braille/user/save-booksRequestToBraille}" method="POST" class="step-form-horizontal" th:object="${bookrequestbyschooldto}" enctype="multipart/form-data">	
+								<h3 class="text-center mb-4 mt-4">Books Request To Braille Press</h3>
+								<hr style="width:100%;text-align:left;margin-left:0;">
+		
+								<section>
+									<div class="row">
+										<div class="col-lg-6 mb-3">
+											<label style="font-weight: bold;">Choose Year <span
+													class="text-danger">*</span></label>
+											<select  th:field="*{year}" class="form-control" required>
+												<option value="">Choose Year</option>
+												<option value="2024-25">2024-25</option>
+												<option value="2025-26">2025-26</option>
+												<option value="2026-27">2026-27</option>
+											</select>
+										</div>
+									</div>
+		
+									<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label style="font-weight: bold;">Choose Braille Press <span class="text-danger">*</span></label>
+												<select  th:field="*{braillepressId}" class="form-control" id="selectBraille">
+													<option th:each="item: ${brailleMaster}" th:value="${item.braillpressId}" th:text="${item.braillepressName}">
+										
+													</option>
+												</select>
+											</div>
+										</div>
+									</div>
+		
+									<div class="row">
+										<div class="col-12 mb-3">
+											<table id="myTable" class="table">
+												<thead >
+													<tr>
+														<th>Books Class</th>
+														<th>Books Language</th>
+														<th>Books Name</th>
+														<th>Quantity</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td>
+															<select name="specialschoolId" id="firstClassSelect"   th:field="*{specialschoolId}" class="classSelect form-control">
+																<option value="not choose">Choose Class</option>
+																<option th:each="row : ${classList}" th:value="${row.classId}"
+																	th:text="${row.classType}">
+																</option>
+															</select>
+														</td>
+														<td>
+															<select  id="firstLanguageSelect" class="languageSelect form-control">
+																<option value="no option">Choose Language</option>
+																<option value="Hindi">Hindi</option>
+																<option value="English">English</option>
+																<option value="Gujarati">Gujarati</option>
+																<option value="Sanskrit">Sanskrit</option>
+																<option value="Punjabi">Punjabi</option>
+																<option value="Kannada">Kannada</option>
+																<option value="Telugu">Telugu</option>
+																<option value="Tamil">Tamil</option>
+																<option value="Tamil & English">Tamil & English</option>
+																<option value="Marathi">Marathi</option>
+															</select>
+														</td>
+														<td>
+															<select id="bookSelect"  th:field="*{booksRequestList[0].bookmaster.bookId}" class="form-control">
+																<option value="no option">Choose Book</option>
+															</select>
+														</td>
+														<td>
+														    <input type="number" class="form-control" th:name="@{booksRequestList[0].Quantity}" placeholder="Enter Quantity" min="1">
+														</td>
+
+														
+														
+														<!--<td>
+															<select class="form-control"  th:name="@{booksRequestList[0].Quantity}">
+																<option value="choose Quantity" >Choose Quantity</option>
+																<option value="5">5</option>
+																<option value="10">10</option>
+																<option value="20">20</option>
+																<option value="30">30</option>
+															</select>
+														</td>-->
+													</tr>
+											
+											 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+   <script>
+
+		let rowIndex = 0;
+		let uniqueBooks = new Set(); // Set to store unique book names
+
+		// Function to add a new row
+		function addRow() {
+		    rowIndex++;
+		    var newRow = '<tr>' +
+		        '<td>' +
+		        '<select class="classSelect form-control">' +
+		        '<option value="not choose">Choose Class</option>' +
+		        '<option value="1">I</option>' +
+		        '<option value="2">II</option>' +
+		        '<option value="3">III</option>' +
+		        '<option value="4">IV</option>' +
+		        '<option value="5">V</option>' +
+		        '<option value="6">VI</option>' +
+		        '<option value="7">VII</option>' +
+		        '<option value="8">VIII</option>' +
+		        '<option value="9">IX</option>' +
+		        '<option value="10">X</option>' +
+		        '<option value="11">XI</option>' +
+		        '<option value="12">XII</option>' +
+		        '</select>' +
+		        '</td>' +
+		        '<td>' +
+		        '<select class="languageSelect form-control">' +
+		        '<option>Choose Language</option>' +
+		        '<option value="Hindi">Hindi</option>' +
+		        '<option value="English">English</option>' +
+		        '<option value="Gujarati">Gujarati</option>' +
+		        '<option value="Sanskrit">Sanskrit</option>' +
+		        '<option value="Punjabi">Punjabi</option>' +
+		        '<option value="Kannada">Kannada</option>' +
+		        '<option value="Telugu">Telugu</option>' +
+		        '<option value="Tamil">Tamil</option>' +
+		        '<option value="Tamil & English">Tamil & English</option>' +
+		        '<option value="Marathi">Marathi</option>' +
+		        '</select>' +
+		        '</td>' +
+		        '<td>' +
+		        '<select class="bookSelect form-control" name="booksRequestList[' + rowIndex + '].bookmaster.bookId">' +
+		        '<option value="">Choose Book</option>' +
+		        '</select>' +
+		        '</td>' +
+				'<td>' +
+				    '<input type="number" class="form-control" name="booksRequestList[' + rowIndex + '].Quantity" placeholder="Enter Quantity" min="1">' +
+				'</td>'
+		        '<td><button onclick="deleteRow(this)" class="btn btn-primary" style="margin-left:20px;">Delete</button></td>' +
+		        '</tr>';
+
+		    $('#myTable tbody').append(newRow);
+		}
+
+		// Function to delete a row
+		function deleteRow(btn) {
+			$(btn).closest('tr').remove();
+		}
+
+		// Event listener for the "Add More" link
+		$('#addRowLink').click(function (e) {
+			e.preventDefault();
+			addRow();
+		});
+
+		
+	</script>
+					</tbody>
+											</table>							
+											
+											<button id="myTable" onclick="addRow();return false;" class="btn btn-primary mt-2">
+												Add More
+											</button>
+										</div>
+									</div>
+		
+									<div class="row">
+										<div class="col-md-6 mb-3 mt-3">
+											<label style="font-weight: bold;">Upload Document</label>
+											<input type="file" name="disupload" th:field="*{disupload_path1}" required class="form-control">
+										</div>
+									</div>
+		
+									<div class="row mb-5">
+										<div class="col-md-6">
+											<button type="submit" th:name="Status" value="submitted" class="btn btn-primary">
+												Submit
+											</button>
+										</div>
+									</div>
+								</section>
+							</form>
+		
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+	
+	
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+	
+
+</body>
+
+</html>

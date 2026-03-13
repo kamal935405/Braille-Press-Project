@@ -1,0 +1,174 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayoutind}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script th:src="@{../js/customejs/fresh_online_application_form.js}"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+
+	
+		<!-- row -->
+
+		<div class="container-fluid">
+			<div class="card">
+				<div class="card-body" style=" padding: 0.0rem 1.81rem;">
+			<div class="row">
+
+				<div class="col-md-12">
+
+					
+	<form  id="fershPartAForm" th:action="@{/user/save-org-form}" th:object="${organizationDTO}"
+						method="POST"   class="step-form-horizontal"  enctype="multipart/form-data">
+						
+					<h3>Basic </h3>
+					<hr style="width:100%;text-align:left;margin-left:0">
+	
+								<section>
+
+									<h1 style="text-align: center; color: blue;"> </h1>
+								
+										
+									<div class="row">
+									
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												
+							</div>
+							<h3  style="margin-top: 50px;"></h3>
+							<hr style="width:100%;text-align:left;margin-left:0">
+							
+							<div class="row" >
+								<div class="col-12">
+								<table id="myTable" width="100%" border="1">
+									
+										<tbody>
+									<tr>
+									<td  colspan="7" style="text-align: center;">Details of Total N. pages Printed and beneficiaries Served under "project on Financial Support to Braille Presses under SIPDA during the Financial year 2023-24"(July 2023)
+										</br>
+										Name of the Organisation/Braille Press:<div th:each="item : ${briallList}"><span th:text="${item.braillepressName}"></span></div>
+										</td>
+									</tr>
+									</tr>
+									<tr th:each="items : ${schoolList}" ><td colspan="7" style="text-align: center;">School ID</td></tr>
+									<tr th:each="items : ${schoolList}"><td >Name of the School/Agency/Insititue</td>
+										<td colspan="4"  th:text="${items.nameofSchool}" > </td>
+										</tr>
+									<tr th:each="items : ${schoolList}">
+										<td colspan="3">Address of School</td>
+										<td colspan="4" th:text="${items.Address}" style="font-weight: 600;"></td>
+									</tr>
+									<tr th:each="items : ${schoolList}" >
+										<td colspan="3">Name of the Board of Eduction </td>
+										<td colspan="4" th:text="${items.boardAffiliation}" style="font-weight: 600;"> </td>
+									</tr>
+									
+									
+								
+										<tr th:each="items: ${distList}">
+									
+									<td style="padding-left: 2px;" th:text="${items[0]}" ><b>Class</b></td>
+									<td style="padding-left: 2px;" th:text="${items[1]}" ><b>Name of Child</b></td>
+									<td style="padding-left: 2px;" th:text="${items[2]}" ><b>Name of Title</b></td>
+									<td style="padding-left: 2px;" th:text="${items[3]}"><b>No of Pages </b></td>
+									<td style="padding-left: 2px;" ><b> 1</b></td>
+									<td style="padding-left: 2px;" th:text="${items[3]}"><b> Pages</b></td>
+									<td style="padding-left: 2px;" th:text="${items[6]}"><b> Total No. Braille Pages</b></td>
+									
+								</tr>
+								  
+							    </tbody>
+								</table>
+							
+    <div th:each="distribution : ${distList}">
+        <div>
+            
+            <p><strong>Special School ID:</strong> <span th:text="${distribution.specialschoolId}"></span></p>
+            <table border="1">
+              
+                <tbody>
+                   <tr><td><h3 th:text="${distribution.studentName}">Student Name</h3></td></tr>
+                   <tr><td >Book Name</td></tr>
+                   
+						<tr>
+                        <td th:each="book : ${distribution.books}" th:text="${book.bookName  + ' (' + book.booknoofPage + ')pages'}">Book Name</td>
+                       <td>  <p><strong>Total Pages:</strong> <span th:text="${distribution.totalPages}"></span></p></td>
+                    </tr>
+                </tbody>
+            </table>
+          
+        </div>
+    </div>
+								</div>
+							</div>
+		</div>
+										</div>
+										
+									
+										</div>
+
+									
+
+
+									</div>
+									<div class="row" style="margin-bottom: 50px;">
+	<button type="submit"  th:field="*{Status}"  th:name="Status" value="draft" class="btn btn-primary" style="margin-left: 30px;">Submit</button>
+										
+		</section>
+</div>
+
+
+					</form>
+				</div>
+
+
+				<!--============================================================ PART A END =====================================================================================================-->
+	
+
+			</div>
+
+			</div>
+			</div>
+
+
+		</div>
+		
+		
+	</div>
+
+ <script>
+        document.querySelectorAll('button[type="submit"]').forEach(button => {
+            button.addEventListener('click', function() {
+                document.getElementById('submissionForm').action = '/submit-' + this.value;
+            });
+        });
+    </script>
+
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+	
+
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en" layout:decorate="~{layout/userlayout}">
+<!DOCTYPE html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title></title>
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon.png">
+    <!-- Custom Stylesheet -->
+    <link th:href="@{../css/style.css}" rel="stylesheet">
+
+
+    <style>
+        .card-body {
+            padding: 20px;
+        }
+        .table {
+            margin-top: 20px;
+        }
+        .table th {
+            background-color: #f8f9fa;
+            color: #343a40;
+            font-weight: bold;
+            text-align: left;
+        }
+        .table td {
+            vertical-align: middle;
+        }
+        .table-bordered {
+            border: 1px solid #dee2e6;
+        }
+        .table-bordered th, .table-bordered td {
+            border: 1px solid #dee2e6;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+    </style>
+
+
+
+</head>
+
+<body>
+
+    <!--*******************
+        Preloader start
+    ********************-->
+    <div id="preloader">
+        <div class="loader">
+            <svg class="circular" viewBox="25 25 50 50">
+                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+            </svg>
+        </div>
+    </div>
+    <!--*******************
+        Preloader end
+    ********************-->
+
+    
+    <!--**********************************
+        Main wrapper start
+    ***********************************-->
+    <div id="main-wrapper">
+
+        <!--**********************************
+            Nav header start
+        ***********************************-->
+        <div class="nav-header">
+            <div class="brand-logo">
+                <a href="index.html">
+                    <b class="logo-abbr"><img src="images/logo.png" alt=""> </b>
+                    <span class="logo-compact"><img src="./images/logo-compact.png" alt=""></span>
+                    <span class="brand-title">
+                        <img src="images/logo-text.png" alt="">
+                    </span>
+                </a>
+            </div>
+        </div>
+        <!--**********************************
+            Nav header end
+        ***********************************-->
+
+        <!--**********************************
+            Header start
+        ***********************************-->
+        <div class="header">    
+            <div class="header-content clearfix">
+                
+                <div class="nav-control">
+                    <div class="hamburger">
+                        <span class="toggle-icon"><i class="icon-menu"></i></span>
+                    </div>
+                </div>
+                <div class="header-left">
+                    <div class="input-group icons">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text bg-transparent border-0 pr-2 pr-sm-3" id="basic-addon1"><i class="mdi mdi-magnify"></i></span>
+                        </div>
+                        <input type="search" class="form-control" placeholder="Search Dashboard" aria-label="Search Dashboard">
+                        <div class="drop-down   d-md-none">
+							<form action="#">
+								<input type="text" class="form-control" placeholder="Search">
+							</form>
+                        </div>
+                    </div>
+                </div>
+             
+            </div>
+        </div>
+        <div class="content-body">
+<div layout:fragment="content">
+     
+    <!-- Main container start      -->
+    <div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Student Details</h4>
+                                    
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Student Id</th>
+                                <td th:text="${studentdetails.studentId}"></td>
+                            </tr>
+                            <tr>
+                                <th>Student Name</th>
+                                <td th:text="${studentdetails.studentName}"></td>
+                            </tr>
+                            <tr>
+                                <th>UDID No</th>
+                                <td th:text="${studentdetails.udid}"></td>
+                            </tr>
+                            <tr>
+                                <th>Aadhaar No</th>
+                                <td th:text="${studentdetails.aadhaar}"></td>
+                            </tr>
+                            <tr>
+                                <th>Mobile No</th>
+                                <td th:text="${studentdetails.mobile}"></td>
+                            </tr>
+                            <tr>
+                                <th>Disability</th>
+                                <td th:text="${studentdetails.disability}"></td>
+                            </tr>
+                            <tr>
+                                <th>Year</th>
+                                <td th:text="${studentdetails.year}"></td>
+                            </tr>
+                            <!--<tr>
+                                <th>Books</th>
+                                <td>
+                                    <ul>
+                                        <li th:each="book : ${studentdetails.books}" th:text="${book}"></li>
+                                    </ul>
+                                </td>
+                            </tr>-->
+                        </tbody>
+                    </table>
+					
+					<h4 class="card-title">Books Distribution Details</h4>
+					
+					<table class="table table-bordered">
+						<thead>
+							<tr>
+								<th>S.no</th>
+								<th>Book Name.</th>
+								<th>Book Class.</th>
+								<th>Book Language.</th>
+								<th>No of pages</th>
+							</tr>
+						</thead>
+						<tbody>
+							    <tr th:each="item,iterStat  : ${distributionBooks}">	
+							    <td th:text="${iterStat.index + 1}"></td>													
+								<td li th:text="${item.bookName}"></td>
+								<td li th:text="${item.bookClass}"></td>
+								<td li th:text="${item.bookLanguage}"></td>						
+								<td li th:text="${item.booknoofPage}"></td>								
+							</tr>
+						</tbody>
+					
+					</table>
+                </div>
+				
+				
+				
+            </div>
+			
+        </div>
+    </div>
+</div>
+
+    
+    <!-- Main container close       -->
+            
+
+            
+    <!--**********************************
+        Main wrapper end
+    ***********************************-->
+
+    <!--**********************************
+        Scripts
+    ***********************************-->
+    <script src="plugins/common/common.min.js"></script>
+    <script src="js/custom.min.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/gleek.js"></script>
+    <script src="js/styleSwitcher.js"></script>
+
+</body>
+
+</html>

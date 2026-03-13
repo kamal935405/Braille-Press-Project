@@ -1,0 +1,301 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayout}">
+
+<head>
+	<title>Dashboard</title>
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+	<link th:src="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<script type="text/javascript" src=" https://code.jquery.com/jquery-3.5.1.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="../customejs/fresh_online_application_form.js"></script>
+
+ <style>
+        /* Style for the custom message box */
+        #customMessageBox {
+            display: none; /* Initially hidden */
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            padding: 20px;
+            background-color: #fff;
+            border: 2px solid #7571f9;
+            border-radius: 8px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        /* Overlay to darken the background */
+        #overlay {
+            display: none; /* Initially hidden */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        /* Button to close the message box */
+        .close-btn {
+            display: block;
+            margin: 10px 0 0;
+            padding: 8px 16px;
+            background-color: #7571f9;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+        }
+
+        .close-btn:hover {
+            background-color: #7571f9;
+        }
+    </style>
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+
+		<div class="row page-titles mx-0">
+			<div class="col p-md-0">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+				</ol>
+			</div>
+		</div>
+		<!-- row -->
+		
+		<div id="overlay"></div>
+		<div id="customMessageBox">
+			<p id="messageText"></p>
+			<button class="close-btn" onclick="closeMessageBox()">Close</button>
+		</div>
+
+
+		<div class="container-fluid">
+			<div class="card">
+				<div class="card-body" style=" padding: 0.0rem 1.81rem;">
+					<div class="row">
+					
+						<div class="col-md-12">
+							<h3 style="margin-top: 50px;">Create Student</h3>
+							<hr style="width:100%;text-align:left;margin-left:0">
+					
+							<form id="form1" class="form-group">
+								<div class="row">
+									<div class="col-lg-6">
+										<label for="udid" style="font-weight: bold;">Enter Your UDID no*</label>
+										<div class="form-check form-check-inline">
+											<input type="radio" id="udidYes" value="yes" name="udid" class="form-check-input">
+											<label for="udidYes" class="form-check-label">Yes</label>
+										</div>
+										<div class="form-check form-check-inline">
+											<input type="radio" id="udidNo" value="no" name="udid" class="form-check-input">
+											<label for="udidNo" class="form-check-label">No</label>
+										</div>
+										<input type="text" id="studentUDID" name="studentUDID" class="form-control"
+											title="UDID must be between 18 and 23 digits" required>
+										<small class="form-text text-muted">UDID number should be between 18 and 23 digits.</small>
+										<span id="studentUDIDError" class="error" style="color: red; display: none;">Please enter a valid
+											UDID number.</span>
+									</div>
+									<div class="col-lg-6">
+										<label for="dob" style="font-weight: bold;">DOB</label>
+										<input type="date" id="dob" name="studentDob" class="form-control" required>
+									</div>
+								</div>
+															
+								<div class="row" style="margin-top: 30px;">
+								<button type="button" class="btn btn-primary" style="margin-left: 30px;" onclick="submitForm1()">
+									Submit
+								</button>
+								
+								</div>
+							</form>
+		
+							<form  id="form2" th:action="@{/braille/user/saveStudent}" th:object="${studentDTO}" method="POST"
+								class="step-form-horizontal" enctype="multipart/form-data" style="display: none;">
+
+								<section>
+
+									<div class="row">
+									<div class="col-lg-6">
+										<label for="udid" style="font-weight: bold;">Enter Your UDID no*</label>
+										<input type="text" id="udid" name="studentUDID" class="form-control"
+											title="UDID must be between 18 and 23 digits" required>
+										<small class="form-text text-muted">UDID number should be between 18 and 23 digits.</small>
+										<span id="studentUDIDError" class="error" style="color: red; display: none;">Please enter a valid
+											UDID number.</span>
+									</div>
+									<div class="col-lg-6">
+										<label for="dob" style="font-weight: bold;">DOB</label>
+										<input type="date" id="studentDob" name="studentDob" class="form-control" required>
+									</div>
+								</div>
+										
+									<div class="row">
+										<!-- Name Column -->
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Name</label>
+												<input type="text" id="studentName" th:name="@{studentName}" name="" class="form-control" placeholder=""
+													required>
+												<span th:if="${#fields.hasErrors('studentName')}" th:errors="*{studentName}" style="color: red;"></span>
+												<span class="error" id="studentNameError">Please enter a valid Name.</span>
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Mobile No
+													<span style="color: red;">*</span></label>
+												<input type="text" onkeyup="validatePhone()" id="studentMobile" th:name="@{studentmobileNo}"
+													class="form-control" placeholder="">
+												<span class="error" id="studentmobileError">Please enter a valid Mobile
+													Number.</span>
+											</div>
+										</div>
+									
+									
+									</div>
+									<div class="row">
+									
+									<div class="col-lg-6">
+										<div class="form-group">
+											<label class="form-group" style="font-weight: bold;">Disablities:
+											</label>
+									
+											<input type="text" id="typeofDisability" th:name="@{typeofDisability}" name="" class="form-control"
+												placeholder="Disablities" required>
+									
+										</div>
+									
+									</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Aadhaar No.
+													</label>
+												<input type="text" id="aadhaar_number" th:name="@{studentaadhaarNo}" class="form-control" placeholder=""
+													maxlength="255">
+												<span class="error" id="studentAadhar">Please enter a valid Aadhar
+													Number.</span>
+									
+												<p id="aadhaar_number_op"></p>
+											</div>
+										</div>
+									</div>
+										<div class="row">
+										
+											<div class="col-lg-6">
+												<div class="form-group">
+													<label class="form-group" style="font-weight: bold;">Class
+														<span style="color: red;">*</span></label>
+													<select id="boardAffiliation" name="classId" class="form-control" required>
+														<option th:each="result : ${classList}" th:value="${result.classId}" th:text="${result.classType}">
+															Select a class</option>
+													</select>
+												</div>
+											</div>
+
+											<div class="col-lg-6">
+												<div class="form-group">
+													<label class="form-group" style="font-weight: bold;">Year<span style="color: red;">*</span></label></label>
+													<select type="text" th:name="@{studentYear}" class="form-control" maxlength="255" placeholder="" required>
+														<option value="2024-25">2024-25</option>
+														<option value="2025-26">2025-26</option>
+														<option value="2026-27">2026-27</option>
+														<option value="2027-28">2027-28</option>
+														<option value="2028-29">2028-29</option>
+													</select>
+												</div>
+											</div>
+											
+										
+										</div>							
+									<div class="row" style="margin-bottom: 30px;">
+										<button type="submit" id="fershPartASubmit" class="btn btn-primary"
+											name="Status" value="submitted" style="margin-left: 30px;">Submit</button>
+
+									</div>
+								</section>
+
+								<!-- Start Submit Save Modal-->
+								<div class="modal fade" id="saveModel" data-bs-backdrop="false" tabindex="-1">
+									<div class="modal-dialog modal-dialog-centered">
+										<div class="modal-content">
+											<div class="modal-header">
+												<h5 class="modal-title" style="color:blue;">Save Alert</h5>
+												<button type="button" class="btn-close" onclick="location.href='/login'"
+													data-bs-dismiss="modal" aria-label="Close"></button>
+											</div>
+											<div class="modal-body">
+												<h5 style="color:green ;"> Registration save Successfully!!</h5>
+												<p id="testActvCmpl" class="text-center"></p>
+											</div>
+											<div class="modal-footer">
+												<button type="button" class="btn btn-secondary"
+													onclick="location.href='/login'"
+													data-bs-dismiss="modal">Close</button>
+												<!-- <button type="button" class="btn btn-primary">Save changes</button>-->
+											</div>
+										</div>
+									</div>
+								</div><!-- End Vertically centered Modal-->
+
+
+							</form>
+
+						</div>
+
+
+						<!-- #/ container -->
+					</div>
+
+
+					<div id="menu1" class="tab-pane fade">
+						<section>
+
+
+
+
+						</section>
+					</div>
+
+
+
+				</div>
+
+				<section>
+
+				</section>
+			</div>
+
+		</div>
+	</div>
+
+	</div>
+	
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+</body>
+
+</html>

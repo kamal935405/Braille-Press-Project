@@ -1,0 +1,486 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayoutind}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+
+
+
+	<script type="text/javascript" src=" https://code.jquery.com/jquery-3.5.1.js"></script>
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<!--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>-->
+
+
+	<script src="../customejs/fresh_online_application_form.js"></script>
+	
+	
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+
+		<div class="row page-titles mx-0">
+			<div class="col p-md-0">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+				</ol>
+			</div>
+		</div>
+		<!-- row -->
+
+		<div class="container-fluid">
+			<div class="row">
+
+				<div class="col-md-12">
+
+					<ul class="nav nav-pills nav-tabs">
+						<li class="active"><a data-toggle="pill" href="#home"><b>Fresh Proposal Part A</b></a></li>
+						&nbsp;&nbsp; &nbsp;&nbsp;
+						<li><a data-toggle="pill" href="#menu1"><b>Attched Documents And fill details Part A</b></a>
+						</li> &nbsp;&nbsp; &nbsp;&nbsp;
+
+					</ul>
+					<form action="#"  id="fershPartAForm" th:action="@{/inst_proposal/fresh_proposal_save_part_a}" th:object="${instituteProfile}"
+						method="POST" class="step-form-horizontal">
+
+
+
+						<div class="tab-content">
+							<div id="home" class="tab-pane fade in active">
+								<section>
+
+									<h1 style="text-align: center; color: blue;"> PART -A</h1>
+									<h3 style="text-align: center; color: blue;"> Common proforma for application for
+										one programme only.</h3>
+									<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Name of Organization*<span
+														style="color: red;">*</span></label>
+												<input type="text" th:name="@{instituteName}"
+													th:value="${institutesName}" class="form-control"
+													placeholder="Institute Name" readonly>
+													<input type="hidden" th:name="@{instituteCode}"
+													th:value="${instCode}" class="form-control"
+													placeholder="Institute Name" readonly>
+													
+													
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Address of Organization*
+													</label>
+												<input type="text" th:name="@{instituteWebsite}" class="form-control"
+													placeholder="Institute website">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Contact Details*
+													<span style="color: red;">*</span></label>
+												<input type="email" id="instituteEmail1" th:name="@{instituteEmail1}"
+													th:value="${usersEmail}" class="form-control" placeholder="Email 1"  
+													readonly>
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Email Id *
+													2</label>
+												<input type="email" id="instituteEmail2" th:name="@{instituteEmail2}" class="form-control"
+													placeholder="Email 2"  maxlength="255" onblur="checkEmail2(this.value)">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Brief of the Organisation*
+													3</label>
+												<input type="email"  id="instituteEmail3" th:name="@{instituteEmail3}" name="email"
+													class="form-control" placeholder="Email 3"  maxlength="255" onblur="checkEmail3(this.value)" >
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Govt.Body/PSU/NGO*
+													1<span style="color: red;">*</span></label>
+												<input type="text" id="instituteMobile1" th:name="@{instituteMobile1}" class="form-control" th:value="${instituteMoblie}" 
+													placeholder="Mobile no 1" onkeypress="return onlyNumberKey(event)"  maxlength="10" minlength="10" readonly>
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration Details* :
+													2</label>
+												<input type="text"  id="instituteMobile2" th:name="@{instituteMobile2}" class="form-control"
+													placeholder="Mobile no 2" onblur="validatemobile2()" onkeypress="return onlyNumberKey(event)"  maxlength="10" minlength="10">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration Number*
+													3</label>
+												<input type="text"  id="instituteMobile3" th:name="@{instituteMobile3}" class="form-control"
+													placeholder="Mobile no 3" onblur="validatemobile3()" onkeypress="return onlyNumberKey(event)"  maxlength="10" minlength="10">
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration Date*
+													1<span style="color: red;">*</span></label>
+												<input type="text" th:name="@{instituteTelephoneNo1}"
+													class="form-control" onkeypress="return onlyNumberKey(event)" maxlength="11" placeholder="Institute Tel-Phone 1" required>
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">PAN/TAN/GST Number*
+													2</label>
+												<input type="text" th:name="@{instituteTelephoneNo2}"
+													class="form-control" onkeypress="return onlyNumberKey(event)" maxlength="11" placeholder="Institute Tel-Phone 2">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Purpose of Seeking Financial Assistace* :
+													3</label>
+												<input type="text" th:name="@{instituteTelephoneNo3}"
+													class="form-control" onkeypress="return onlyNumberKey(event)" maxlength="11"  placeholder="Institute Tel-Phone 3">
+											</div>
+										</div>
+
+
+
+										<div class="col-lg-12">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Place of Event*
+													<span style="color: red;">*</span></label>
+												<input type="text" th:name="@{instituteAddress}" class="form-control"
+													placeholder=" Institute Address" required>
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Start Date of Event*
+													<span style="color: red;">*</span></label>
+												<select id="inputState" class="custom-select"
+													th:name="@{instituteState}" onchange="changeDistrict(this.value)" required>
+
+													<option selected>Select</option>
+													<option value="" th:each="listState : ${listState}"
+														th:value="${listState.stateCode}"
+														th:text="${listState.stateNameInEnglish}"></option>
+
+												</select>
+
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">End Date of Event*
+													<span style="color: red;">*</span></label>
+												<select id="inputDistrict" class="custom-select"
+													th:name="@{ instituteDistirct}" required>
+
+													<option selected>Select</option>
+
+												</select>
+											</div>
+										</div>
+
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;"> Whether Venue/Accommodation accessible for PwDs *
+													<span style="color: red;">*</span></label>
+												<input type="text" th:name="@{institutePincode}" class="form-control"
+													placeholder=" pincode" onblur="validatemobile()" onkeypress="return onlyNumberKey(event)"   maxlength="6" minlength="6" required>
+											</div>
+										</div>
+
+
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Experience of the Organisation in the field of proposed event*
+													<span style="color: red;">*</span></label>
+												<input type="text" th:name="@{instituteHeadName}" class="form-control"
+													placeholder=" head Name" required>
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Total Cost estimates *
+													Mobile no <span style="color: red;">*</span></label>
+												<input type="text" id="instituteHeadMobile"  th:name="@{instituteHeadMobile}" class="form-control"
+													placeholder=" head mobile no" onblur="validatemobile4()" onkeypress="return onlyNumberKey(event)" maxlength="10" minlength="10" required>
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration certificate under RPwD Act, 2016 *
+													Email <span style="color: red;">*</span></label>
+												<input type="text"  id="instituteHeadEmail" th:name="@{instituteHeadEmail}"  maxlength="255" onblur="checkEmail4(this.value)" class="form-control"
+													placeholder=" head email " required>
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration certificate under NGO Darpan Portal of NitiAayog *
+
+													Tel-phone <span style="color: red;">*</span></label>
+												<input type="text" th:name="@{instituteHeadTelePhoneNo}"
+													class="form-control" placeholder=" Head  Tel-phone" onkeypress="return onlyNumberKey(event)" maxlength="11" required>
+											</div>
+										</div>
+
+										<div class="col-lg-12	">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Brief about the proposed event (Limit- 500 words) *
+													Staus <span style="color: red;">*</span></label>
+												<select class="custom-select" th:name="@{instituteLegalStatus}"
+													onchange="openSocity()">
+                                                    <option value="">Select</option>
+													<option value="Registered Society">Registered Society</option>
+													<option value="Registered Trust"> Registered Trust</option>
+													<option value="Non Profit Registered Company">Non Profit Registered
+														Company</option>
+
+													<option value="National Institutes of DEPwD">National Institutes of
+														DEPwD </option>
+													<option value="Composite Regional centers of  DEPwD">Composite
+														Regional centers of DEPwD</option>
+													<option value="State Government Run Institutes"> State Government
+														Run Institutes</option>
+													<option value="Government Hospital"> Government Hospital</option>
+													<option value="Government University"> Government University
+													</option>
+													<option value="Deemed University"> Deemed University </option>
+													<option value="Government Aided"> Government Aided </option>
+													<option value="Non Government Aided"> Non Government Aided </option>
+
+
+
+												</select>
+											</div>
+										</div>
+
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration certificate under RPwD Act, 2016
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " required>
+													</div>
+												</div>
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Address</label>
+							<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " required>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration certificate under RPwD Act, 2016
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " required>
+													</div>
+												</div>
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Address</label>
+							<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " required>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration certificate under RPwD Act, 2016
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " required>
+													</div>
+												</div>
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Address</label>
+							<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " required>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration certificate under RPwD Act, 2016
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " required>
+													</div>
+												</div>
+
+											
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+
+
+												<input type="checkbox" th:name="@{instituteLegalStatusDoc}" required>
+												&nbsp;&nbsp;
+												<label class="form-group" style="font-weight: bold;">Institute Document
+													Attached for Legal Status</label>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+									</div>
+									<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary">Submit</button>
+								</section>
+
+
+
+
+								<!-- Start Submit Save Modal-->
+								<div class="modal fade" id="saveModel" data-bs-backdrop="false" tabindex="-1">
+									<div class="modal-dialog modal-dialog-centered">
+										<div class="modal-content">
+											<div class="modal-header">
+												<h5 class="modal-title" style="color:blue;">Save Alert</h5>
+												<button type="button" class="btn-close" onclick="location.href='/login'"
+													data-bs-dismiss="modal" aria-label="Close"></button>
+											</div>
+											<div class="modal-body">
+												<h5 style="color:green ;"> Registration save Successfully!!</h5>
+												<p id="testActvCmpl" class="text-center"></p>
+											</div>
+											<div class="modal-footer">
+												<button type="button" class="btn btn-secondary"
+													onclick="location.href='/login'"
+													data-bs-dismiss="modal">Close</button>
+												<!-- <button type="button" class="btn btn-primary">Save changes</button>-->
+											</div>
+										</div>
+									</div>
+								</div><!-- End Vertically centered Modal-->
+
+
+					</form>
+
+				</div>
+
+
+
+
+
+
+
+				<!--============================================================ PART A END =====================================================================================================-->
+	
+				<div id="menu1" class="tab-pane fade">
+					<section>
+
+
+						<div class="col-md-6 col-lg-12">
+							<div class="card">
+								<div class="card-header"></div>
+								<div class="card-body">
+									<blockquote class="blockquote mb-0">
+										<p>Please First part A of form</p>
+										<footer class="blockquote-footer">Someone famous in <cite
+												title="Source Title">Source Title</cite>
+										</footer>
+									</blockquote>
+								</div>
+							</div>
+						</div>
+						
+					</section>
+				</div>
+				<h4></h4>
+
+
+			</div>
+
+			<section>
+
+			</section>
+
+
+		</div>
+		
+		
+	</div>
+	
+
+
+
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,387 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en" layout:decorate="~{layout/userlayoutind}">
+<!DOCTYPE html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title></title>
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon.png">
+    <!-- Custom Stylesheet -->
+    <link th:href="@{../css/style.css}" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+    <!--*******************
+        Preloader start
+    ********************-->
+    <div id="preloader">
+        <div class="loader">
+            <svg class="circular" viewBox="25 25 50 50">
+                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+            </svg>
+        </div>
+    </div>
+    <!--*******************
+        Preloader end
+    ********************-->
+
+    
+    <!--**********************************
+        Main wrapper start
+    ***********************************-->
+    <div id="main-wrapper">
+
+        <!--**********************************
+            Nav header start
+        ***********************************-->
+        <div class="nav-header">
+            <div class="brand-logo">
+                <a href="index.html">
+                    <b class="logo-abbr"><img src="images/logo.png" alt=""> </b>
+                    <span class="logo-compact"><img src="./images/logo-compact.png" alt=""></span>
+                    <span class="brand-title">
+                        <img src="images/logo-text.png" alt="">
+                    </span>
+                </a>
+            </div>
+        </div>
+        <!--**********************************
+            Nav header end
+        ***********************************-->
+
+        <!--**********************************
+            Header start
+        ***********************************-->
+        <div class="header">    
+            <div class="header-content clearfix">
+                
+                <div class="nav-control">
+                    <div class="hamburger">
+                        <span class="toggle-icon"><i class="icon-menu"></i></span>
+                    </div>
+                </div>
+                <div class="header-left">
+                    <div class="input-group icons">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text bg-transparent border-0 pr-2 pr-sm-3" id="basic-addon1"><i class="mdi mdi-magnify"></i></span>
+                        </div>
+                        <input type="search" class="form-control" placeholder="Search Dashboard" aria-label="Search Dashboard">
+                        <div class="drop-down   d-md-none">
+							<form action="#">
+								<input type="text" class="form-control" placeholder="Search">
+							</form>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <ul class="clearfix">
+                        <li class="icons dropdown"><a href="javascript:void(0)" data-toggle="dropdown">
+                                <i class="mdi mdi-email-outline"></i>
+                                <span class="badge gradient-1 badge-pill badge-primary">3</span>
+                            </a>
+                            <div class="drop-down animated fadeIn dropdown-menu">
+                                <div class="dropdown-content-heading d-flex justify-content-between">
+                                    <span class="">3 New Messages</span>  
+                                    
+                                </div>
+                                
+                            </div>
+                        </li>
+                        <li class="icons dropdown"><a href="javascript:void(0)" data-toggle="dropdown">
+                                <i class="mdi mdi-bell-outline"></i>
+                                <span class="badge badge-pill gradient-2 badge-primary">3</span>
+                            </a>
+                            <div class="drop-down animated fadeIn dropdown-menu dropdown-notfication">
+                                <div class="dropdown-content-heading d-flex justify-content-between">
+                                    <span class="">2 New Notifications</span>  
+                                    
+                                </div>
+                                <div class="dropdown-content-body">
+                                    <ul>
+                                        <li>
+                                            <a href="javascript:void()">
+                                                <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="icon-present"></i></span>
+                                                <div class="notification-content">
+                                                    <h6 class="notification-heading">Events near you</h6>
+                                                    <span class="notification-text">Within next 5 days</span> 
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:void()">
+                                                <span class="mr-3 avatar-icon bg-danger-lighten-2"><i class="icon-present"></i></span>
+                                                <div class="notification-content">
+                                                    <h6 class="notification-heading">Event Started</h6>
+                                                    <span class="notification-text">One hour ago</span> 
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:void()">
+                                                <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="icon-present"></i></span>
+                                                <div class="notification-content">
+                                                    <h6 class="notification-heading">Event Ended Successfully</h6>
+                                                    <span class="notification-text">One hour ago</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="javascript:void()">
+                                                <span class="mr-3 avatar-icon bg-danger-lighten-2"><i class="icon-present"></i></span>
+                                                <div class="notification-content">
+                                                    <h6 class="notification-heading">Events to Join</h6>
+                                                    <span class="notification-text">After two days</span> 
+                                                </div>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    
+                                </div>
+                            </div>
+                        </li>
+                        <li class="icons dropdown d-none d-md-flex">
+                            <a href="javascript:void(0)" class="log-user"  data-toggle="dropdown">
+                                <span>English</span>  <i class="fa fa-angle-down f-s-14" aria-hidden="true"></i>
+                            </a>
+                            <div class="drop-down dropdown-language animated fadeIn  dropdown-menu">
+                                <div class="dropdown-content-body">
+                                    <ul>
+                                        <li><a href="javascript:void()">English</a></li>
+                                        <li><a href="javascript:void()">Dutch</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="icons dropdown">
+                            <div class="user-img c-pointer position-relative"   data-toggle="dropdown">
+                                <span class="activity active"></span>
+                                <img src="images/user/1.png" height="40" width="40" alt="">
+                            </div>
+                            <div class="drop-down dropdown-profile   dropdown-menu">
+                                <div class="dropdown-content-body">
+                                    <ul>
+                                        <li>
+                                            <a href="app-profile.html"><i class="icon-user"></i> <span>Profile</span></a>
+                                        </li>
+                                        <li>
+                                            <a href="email-inbox.html"><i class="icon-envelope-open"></i> <span>Inbox</span> <div class="badge gradient-3 badge-pill badge-primary">3</div></a>
+                                        </li>
+                                        
+                                        <hr class="my-2">
+                                        <li>
+                                            <a href="page-lock.html"><i class="icon-lock"></i> <span>Lock Screen</span></a>
+                                        </li>
+                                        <li><a href="page-login.html"><i class="icon-key"></i> <span>Logout</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!--**********************************
+            Header end ti-comment-alt
+        ***********************************-->
+
+        <!--**********************************
+            Sidebar start
+        ***********************************-->
+        
+        <!--**********************************
+            Sidebar end
+        ***********************************-->
+
+        <!--**********************************
+            Content body start
+        ***********************************-->
+        <div class="content-body">
+<div layout:fragment="content">
+            <div class="row page-titles mx-0">
+                <div class="col p-md-0">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+                        <li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+                    </ol>
+                </div>
+            </div>
+            <!-- row -->
+
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card-title">
+                                    <h4 th:each="item : ${orgdetailsapp}">Application Id <span th:text="${item.app3rddetailsId}"></span></h4>
+                                </div>
+                                <div class="">
+                                    <table class="table" border="1px">
+                                        <thead>
+                                            
+                                        </thead>
+                                        <tbody th:each="item : ${orgdetailsapp}">
+											
+                                            <tr >
+                                               <td>Name</td>
+                                                <td th:text="${item.nameApplicant}"></td>
+                                                 <td >Father Name</td>
+                                                 <td  th:text="${item.fatherName}" ></td>
+                          
+                                                  
+                                            </tr>
+                                            
+                                             <tr >
+                                               <td>Mother Name</td>
+                                                <td th:text="${item.motherName}"></td>
+                                                 <td >Address</td>
+                                                 <td  th:text="${item.Address}" ></td>
+                          
+                                                  
+                                            </tr>
+                                            
+                                              <tr >
+                                               <td>Mobile Number</td>
+                                                <td th:text="${item.mobileNumber}"></td>
+                                                 <td >Email</td>
+                                                 <td  th:text="${item.Email}" ></td>
+                          
+                                                  
+                                            </tr>
+                                            
+                                               <tr >
+                                               <td>Gender</td>
+                                                <td th:text="${item.Gender}"></td>
+                                                 <td >Dob</td>
+                                                 <td  th:text="${item.Dob}" ></td>
+                          
+                                                  
+                                            </tr>
+                                            
+                                               <tr >
+                                               <td>Aadhar Number</td>
+                                                <td th:text="${item.aadharNumber}"></td>
+                                                 <td >Disability Percentage</td>
+                                                 <td  th:text="${item.disabilityPercentage}" ></td>
+                          
+                                                  
+                                            </tr>
+                                            
+                                              <tr >
+                                               <td>Type of Disablitiy Number</td>
+                                                <td th:text="${item.typeofDisability}"></td>
+                                                 <td >Disability Percentage</td>
+                                                 <td  th:text="${item.udidNumber}" ></td>
+                          
+                                                  
+                                            </tr>
+                                            
+                                             
+                                            
+                                             <tr >
+                                               <td>Duration of Event</td>
+                                                <td th:text="${item.durationoftheEvent}"></td>
+                                                 <td >Level of The Event</td>
+                                                 <td  th:text="${item.leveloftheEvent}" ></td>
+                                                  
+                                            </tr>
+                                             <tr >
+                                               <td>Proposed of the Event</td>
+                                                <td th:text="${item.proposedoftheEvent}"></td>
+                                                 <td >Level of the event</td>
+                                                 <td  th:text="${item.leveloftheEvent}" ></td>
+                                                  
+                                            </tr>
+                                            
+                                             <tr >
+                                               <td>Income Certificate</td>
+                                                <td ><a th:href="@{'Fresh/uploadFiles/pwdformfiles/' + ${item.incomeCertificate}}" class="viewdocument">View Document </a></td>
+                                                 <td >Pan Card</td>
+                                                 <td   ><a th:href="@{'/Fresh/uploadFiles/pwdformfiles/' + ${item.pancardIimage}}" class="viewdocument">View Document </a></td>
+                                                  
+                                            </tr>
+                                                                                        <tr >
+                                               <td>Aadhar Number Document</td>
+                                                <td ><a th:href="@{'Fresh/uploadFiles/pwdformfiles/' + ${item.aadharnumberFile}}" class="viewdocument">View Document </a></td>
+                                                 <td >Education Qualification Card</td>
+                                                 <td  ><a th:href="@{'/Fresh/uploadFiles/pwdformfiles/' + ${item.educationQualification}}"  class="viewdocument">View Document</a></td>
+                          
+                                                  
+                                            </tr>
+ 											<tr >
+                                               <td>UDID Certificate</td>
+                                                <td ><a th:href="@{'Fresh/uploadFiles/pwdformfiles/' + ${item.udidcertificateDisabilitycertificate}}" class="viewdocument">View Document</a></td>
+                                                 <td >Copy of Invitation</td>
+                                                 <td   ><a th:href="@{'Fresh/uploadFiles/pwdformfiles/' + ${item.copyofInvitation}}" class="viewdocument">View Document</a></td>
+                                                  
+                                            </tr>
+                                            
+                                            <tr >
+                                               <td>Medal won Supporting</td>
+                                                <td ><a th:href="@{'Fresh/uploadFiles/pwdformfiles/' + ${item.medalswonSporting}}" class="viewdocument">View Document</a></td>
+                                                 <td >Medal Sporting</td>
+                                                 <td  ><a th:href="@{'Fresh/uploadFiles/pwdformfiles/' + ${item.medalSporting}}" class="viewdocument">View Document</a></td>
+                                                  
+                                            </tr>
+                                         
+                                         <tr >
+                                               <td>Qutoation Equipment Service</td>
+                                                <td ><a th:href="@{'Fresh/uploadFiles/pwdformfiles/' + ${item.quotationsEquipmentServices}}" class="viewdocument">View Document</a></td>
+                                                 <td >Certificate Stating Finance</td>
+                                                 <td  ><a th:href="@{'Fresh/uploadFiles/pwdformfiles/' + ${item.certificatestatingFa}}" class="viewdocument">View Document</a></td>
+                                                  
+                                            </tr>
+                                         
+                                         
+                                         <tr >
+                                               <td>Any othere Document</td>
+                                                <td ><a th:href="@{'Fresh/uploadFiles/pwdformfiles/' + ${item.anyotherDoc}}" class="viewdocument">View Document</a></td>
+                                                 
+                                                  
+                                            </tr>
+                                         
+                                         
+                                        
+                                            
+                                             
+                                            
+                                         
+                                        </tbody>
+                                    </table>
+                  
+                    
+                            
+                    </div>
+                         
+                    
+                   
+                    
+                  
+                </div>
+            </div>
+            <!-- #/ container -->
+        </div>
+       
+    </div>
+    </div>
+    <!--**********************************
+        Main wrapper end
+    ***********************************-->
+
+    <!--**********************************
+        Scripts
+    ***********************************-->
+    <script src="plugins/common/common.min.js"></script>
+    <script src="js/custom.min.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/gleek.js"></script>
+    <script src="js/styleSwitcher.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,437 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayout}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+
+
+
+	<script type="text/javascript" src=" https://code.jquery.com/jquery-3.5.1.js"></script>
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<!--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>-->
+
+
+	<script src="../customejs/fresh_online_application_form.js"></script>
+	
+	
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+
+		<div class="row page-titles mx-0">
+			<div class="col p-md-0">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a th:href="@{/user/createform1}" >Add New</a></li>
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+				</ol>
+			</div>
+		</div>
+		<!-- row -->
+
+		<div class="container-fluid">
+			<div class="row">
+
+				<div class="col-md-12">
+
+					<ul class="nav nav-pills nav-tabs">
+						<li class="active"><a data-toggle="pill" href="#home"><b>Fresh Proposal Part A</b></a></li>
+						&nbsp;&nbsp; &nbsp;&nbsp;
+						<li><a data-toggle="pill" href="#menu1"><b>Attched Documents And fill details Part A</b></a>
+						</li> &nbsp;&nbsp; &nbsp;&nbsp;
+
+					</ul>
+					<form action="#"  id="fershPartAForm" th:action="@{/user/save1stform}" th:object="${form1stDetailsSave}"
+						method="POST" class="step-form-horizontal">
+
+
+
+						<div class="tab-content">
+							<div id="home" class="tab-pane fade in active">
+								<section>
+
+									<h1 style="text-align: center; color: blue;"> </h1>
+									<h3 style="text-align: center; color: blue;"> Common proforma for application for
+										one programme only.</h3>
+									<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Name of Organization*<span
+														style="color: red;">*</span></label>
+														 <input type="hidden"  class="form-control" name="app1stdetailsId" th:name="@{app1stdetailsId}" th:value="${form1stDetails.app1stdetailsId}">
+												 <input type="text"  class="form-control" th:name="@{nameofOrganization}" th:value="${form1stDetails.nameofOrganization}">
+													<input type="hidden" th:name="@{instituteCode}"
+													th:value="${instCode}" class="form-control"
+													placeholder="Institute Name" readonly>
+													
+													
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Address of Organization*
+													</label>
+												<input type="text"  class="form-control" name="contactpersonmobileNumber" th:name="@{contactpersonmobileNumber}" th:value="${form1stDetails.contactpersonmobileNumber}">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Address of Organization*
+													</label>
+												<input type="text"  class="form-control" name="addressofOrganization" th:name="@{addressofOrganization}" th:value="${form1stDetails.addressofOrganization}">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Contact Details*
+													<span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="contactpersonName" th:name="@{contactpersonName}" th:value="${form1stDetails.contactpersonName}">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Email Id *
+													2</label>
+												<input type="text"  class="form-control" name="emailId" th:name="@{emailId}" th:value="${form1stDetails.emailId}">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Brief of the Organisation*
+													3</label>
+													<input type="text"  class="form-control" name="briefofOrganization" th:name="@{briefofOrganization}" th:value="${form1stDetails.briefofOrganization}">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Govt.Body/PSU/NGO*
+													1<span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="govtbodypsuNgo" th:name="@{govtbodypsuNgo}" th:value="${form1stDetails.govtbodypsuNgo}">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration Details* :
+													2</label>
+												<input type="text"  class="form-control" name="registrationDetails" th:name="@{registrationDetails}" th:value="${form1stDetails.registrationDetails}">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration Number*
+													3</label>
+												<input type="text"  class="form-control" name="registrationNumber" th:name="@{registrationNumber}" th:value="${form1stDetails.registrationNumber}">
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration Date*
+													1<span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="registrationYear" th:name="@{registrationYear}" th:value="${form1stDetails.registrationYear}">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">PAN/TAN/GST Number*
+													2</label>
+												<input type="text"  class="form-control" name="pantangstNumber" th:name="@{pantangstNumber}" th:value="${form1stDetails.pantangstNumber}">
+											</div>
+										</div>
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Purpose of Seeking Financial Assistace* :
+													3</label>
+												<input type="text"  class="form-control" name="purposeforseekingfinancialAssistace" th:name="@{purposeforseekingfinancialAssistace}" th:value="${form1stDetails.purposeforseekingfinancialAssistace}">
+											</div>
+										</div>
+
+
+
+										<div class="col-lg-12">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Place of Event*
+													<span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="placeofEvent" th:name="@{placeofEvent}" th:value="${form1stDetails.placeofEvent}">
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Start Date of Event*
+													<span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="startdateofEvent" th:name="@{startdateofEvent}" th:value="${form1stDetails.startdateofEvent}">
+
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">End Date of Event*
+													<span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="enddateofEvent" th:name="@{enddateofEvent}" th:value="${form1stDetails.enddateofEvent}">
+											</div>
+										</div>
+
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;"> Whether Venue/Accommodation accessible for PwDs *
+													<span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="experinceorganisationproposedEvent" th:name="@{experinceorganisationproposedEvent}" th:value="${form1stDetails.experinceorganisationproposedEvent}">
+											</div>
+										</div>
+
+
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Experience of the Organisation in the field of proposed event*
+													<span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="registrationcertificateunderrPwd_act_2016" th:name="@{registrationcertificateunderrPwd_act_2016}" th:value="${form1stDetails.registrationcertificateunderrPwd_act_2016}">
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Total Cost estimates *
+													Mobile no <span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="totalcostEstimates" th:name="@{totalcostEstimates}" th:value="${form1stDetails.totalcostEstimates}">
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration certificate under RPwD Act, 2016 *
+													Email <span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="regcertrpwd2016Image" th:name="@{regcertrpwd2016Image}" th:value="${form1stDetails.regcertrpwd2016Image}">
+											</div>
+										</div>
+										
+
+										<div class="col-lg-12	">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Brief about the proposed event (Limit- 500 words) *
+													Staus <span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" name="costwiseBreakup" th:name="@{costwiseBreakup}" th:value="${form1stDetails.costwiseBreakup}">
+											</div>
+										</div>
+
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration certificate under RPwD Act, 2016
+ <span style="color: red;">*</span></label>
+														<input type="text"  class="form-control" name="regcertsocietiesCompanies_act" th:name="@{regcertsocietiesCompanies_act}" th:value="${form1stDetails.regcertsocietiesCompanies_act}">
+													</div>
+												</div>
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Address</label>
+							<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " >
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration certificate under RPwD Act, 2016
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " >
+													</div>
+												</div>
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Address</label>
+							<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " >
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration certificate under RPwD Act, 2016
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " >
+													</div>
+												</div>
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Address</label>
+							<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " >
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration certificate under RPwD Act, 2016
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{instituteSocietyName}"
+															class="form-control" placeholder=" Society Name " >
+													</div>
+												</div>
+
+											
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+
+
+												<input type="checkbox" th:name="@{instituteLegalStatusDoc}" >
+												&nbsp;&nbsp;
+												<label class="form-group" style="font-weight: bold;">Institute Document
+													Attached for Legal Status</label>
+											</div>
+										</div>
+
+
+
+
+
+
+
+
+
+									</div>
+									<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary">Save as Draft</button>
+										
+										<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary">Final Submission</button>
+										
+										<button type="submit" id="fershPartASubmit"
+										class="btn btn-primary">Reset</button>
+								</section>
+
+
+
+
+								<!-- Start Submit Save Modal-->
+								<div class="modal fade" id="saveModel" data-bs-backdrop="false" tabindex="-1">
+									<div class="modal-dialog modal-dialog-centered">
+										<div class="modal-content">
+											<div class="modal-header">
+												<h5 class="modal-title" style="color:blue;">Save Alert</h5>
+												<button type="button" class="btn-close" onclick="location.href='/login'"
+													data-bs-dismiss="modal" aria-label="Close"></button>
+											</div>
+											<div class="modal-body">
+												<h5 style="color:green ;"> Registration save Successfully!!</h5>
+												<p id="testActvCmpl" class="text-center"></p>
+											</div>
+											<div class="modal-footer">
+												<button type="button" class="btn btn-secondary"
+													onclick="location.href='/login'"
+													data-bs-dismiss="modal">Close</button>
+												<!-- <button type="button" class="btn btn-primary">Save changes</button>-->
+											</div>
+										</div>
+									</div>
+								</div><!-- End Vertically centered Modal-->
+
+
+					</form>
+
+				</div>
+
+
+
+
+
+
+
+				<!--============================================================ PART A END =====================================================================================================-->
+	
+				<div id="menu1" class="tab-pane fade">
+					<section>
+
+
+						<div class="col-md-6 col-lg-12">
+							<div class="card">
+								<div class="card-header"></div>
+								<div class="card-body">
+									<blockquote class="blockquote mb-0">
+										<p>Please First part A of form</p>
+										<footer class="blockquote-footer">Someone famous in <cite
+												title="Source Title">Source Title</cite>
+										</footer>
+									</blockquote>
+								</div>
+							</div>
+						</div>
+						
+					</section>
+				</div>
+				<h4></h4>
+
+
+			</div>
+
+			<section>
+
+			</section>
+
+
+		</div>
+		
+		
+	</div>
+	
+
+
+
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+
+
+
+</body>
+
+</html>

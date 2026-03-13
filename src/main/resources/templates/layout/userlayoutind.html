@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    
+    <!-- theme meta -->
+    <meta name="theme-name" content="quixlab" />
+  
+    <title>User</title>
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="16x16" th:href="@{/images/favicon.png}">
+    <!-- Pignose Calender -->
+    <link th:href="@{/plugins/pg-calendar/css/pignose.calendar.min.css}" rel="stylesheet">
+    <!-- Chartist -->
+   <link rel="stylesheet" th:href="@{/plugins/chartist/css/chartist.min.css}">
+    <link rel="stylesheet" th:href="@{/plugins/chartist-plugin-tooltips/css/chartist-plugin-tooltip.css}">
+    <!-- Custom Stylesheet -->
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+
+<style>
+        .error {
+            color: red;
+            display: none;
+        }
+		
+		
+		
+		.user-info-container {
+				    background-color: rgb(255, 255, 255);  /* Light background color */
+				           /* Padding around the text */
+				    border-radius: 5px;         /* Rounded corners */
+				    display: flex;
+				    justify-content: center;   /* Center the content horizontally */
+				    align-items: center;       /* Center the content vertically */
+				}
+
+				.user-info-text {
+				    font-size: 30px;            /* Text size */
+				    font-weight: bold;          /* Make the text bold */
+				    color: #333;                /* Dark text color */
+				    text-align: center; 
+					margin-top: 20px;        /* Center the text */
+				}
+    </style>
+</head>
+
+<body>
+
+    <!--*******************
+        Preloader start
+    ********************-->
+    <div id="preloader">
+        <div class="loader">
+            <svg class="circular" viewBox="25 25 50 50">
+                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+            </svg>
+        </div>
+    </div>
+    <!--*******************
+        Preloader end
+    ********************-->
+
+    
+    <!--**********************************
+        Main wrapper start
+    ***********************************-->
+    <div id="main-wrapper">
+
+        <!--**********************************
+            Nav header start
+        ***********************************-->
+      <!--  <div class="nav-header">
+            <div class="brand-logo">
+                <a href="index.html">
+                    <b class="logo-abbr"><img src="images/image2.png" alt=""> </b>
+                    <span class="logo-compact"><img src="./images/logo-compact.png" alt=""></span>
+                    <span class="brand-title">
+                    <h3>  Rehabilitation 
+Council of India </h3>
+                    </span>
+                </a>
+            </div>
+        </div>-->
+        
+        <div class="nav-header">
+            <div style="text-align: center;">
+                <a href="index.html">
+                   <img src="/images/image2.png" alt="" style="width: 35%;">
+                </a>
+            </div>
+        </div>
+        <!--**********************************
+            Nav header end
+        ***********************************-->
+
+        <!--**********************************
+            Header start
+        ***********************************-->
+        <div class="header">    
+            <div class="header-content clearfix">
+                
+                <div class="nav-control">
+                    <div class="hamburger">
+                        <span class="toggle-icon"><i class="icon-menu"></i></span>
+                    </div>
+                </div>
+				
+				<div class="user-info-container" th:if="${currentUser}">
+					<p class="user-info-text" th:text="'Braille Press Name :-  ' + ${currentUser}"></p>
+				</div>
+				
+				
+                <div class="header-left">
+                    <div class="input-group icons">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text bg-transparent border-0 pr-2 pr-sm-3" id="basic-addon1"><i class="mdi mdi-magnify"></i></span>
+                        </div>
+                     
+                        <div class="drop-down animated flipInX d-md-none">
+                            
+                        </div>
+                    </div>
+                </div>
+               <!-- <div class="col-3">  <li th:if="${currentUser}">
+        <p th:text="'Logged in as: ' + ${currentUser}"></p>
+    </li>
+    <li th:unless="${currentUser}">
+        <p>Not logged in</p>
+    </li></div>-->
+                <div class="header-right">
+					
+                    <ul class="clearfix">
+                        
+                        
+                       
+                        <li class="icons dropdown">
+                            <div class="user-img c-pointer position-relative"   data-toggle="dropdown">
+                                <span class="activity active"></span>
+                                <img src="/images/user/1.png" height="40" width="40" alt="">
+                                
+                                
+                            </div>
+                            <div class="drop-down dropdown-profile animated fadeIn dropdown-menu">
+                                <div class="dropdown-content-body">
+                                    <ul>
+                                      
+                                        
+                                        <hr class="my-2">
+                                       
+                                        <li><a th:href="@{/logout}"><i class="icon-key"></i> <span>Logout</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!--**********************************
+            Header end ti-comment-alt
+        ***********************************-->
+
+        <!--**********************************
+            Sidebar start
+        ***********************************-->
+        <div class="nk-sidebar">           
+            <div class="nk-nav-scroll">
+                <ul class="metismenu" id="menu">
+					
+					
+                    <li class="nav-label"><a th:href="@{/braille/individualuser}">Dashboard</a></li>
+                    <!--<li>
+                        <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                            <i class="icon-speedometer menu-icon"></i><span class="nav-text">Dashboard</span>
+                        </a>
+                        <ul aria-expanded="false">
+                            <li><a th:href="@{/step}">Home 1</a></li>
+                             <li><a href="./index-2.html">Home 2</a></li> 
+                        </ul>
+                    </li>-->
+                  
+                        
+                         <li><a th:href="@{/braille/individualuser/distbookbypress}">Distribute books to school</a></li>
+                          <li><a th:href="@{/braille/individualuser/reportoption}">Final Report</a></li>
+                           <li><a th:href="@{/braille/individualuser/requestraise}">Request Raise</a></li>
+                          
+                        <li class="nav-label"></li>
+                 
+                    
+                  
+                
+                </ul>
+            </div>
+        </div>
+        <!--**********************************
+            Sidebar end
+        ***********************************-->
+
+        <!--**********************************
+            Content body start
+        ***********************************-->
+        <div class="content-body">
+
+            <div class="container-fluid mt-3">
+                        
+                    
+                    
+                    <main id="content" layout:fragment="content">MAIN</main>
+            </div>
+            <!-- #/ container -->
+        </div>
+        <!--**********************************
+            Content body end
+        ***********************************-->
+        
+        
+        <!--**********************************
+            Footer start
+        ***********************************-->
+        <div class="footer">
+            <div class="copyright">
+                <p>Copyright &copy; Designed & Developed by <a href="https://themeforest.net/user/quixlab"></a> 2024</p>
+            </div>
+        </div>
+        <!--**********************************
+            Footer end
+        ***********************************-->
+    </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+	   <script>
+		$('#stateSelect').change(function() {
+    var stateId = $(this).val();
+
+    $.ajax({
+        url: '/braille/individualuser/byState/' + stateId,
+        type: 'GET',
+        success: function(districts) {
+            // Assuming you have a dropdown for districts with id="districtSelect"
+            $('#districtSelect').empty();
+            $.each(districts, function(index, district) {
+                $('#districtSelect').append($('<option>').text(district.districtName).val(district.lgddistrictCode));
+            });
+        },
+        error: function() {
+            console.error('Error fetching districts');
+        }
+    });
+});
+  </script> 
+  <script>
+
+$('#districtSelect').change(function() {
+    var districtid = $(this).val();
+
+    $.ajax({
+        url: '/braille/individualuser/bydistrictCode/' + districtid,
+        type: 'GET',
+        success: function(districts) {
+            // Assuming you have a dropdown for districts with id="districtSelect"
+            $('#districtSpecialSchool').empty();
+            $.each(districts, function(index, district) {
+                $('#districtSpecialSchool').append($('<option>').text(district.nameofSchool).val(district.schoolId));
+            });
+        },
+        error: function() {
+            console.error('Error fetching districts');
+        }
+    });
+});
+
+  </script> 
+  	<script>
+               const fields = [
+            {
+                input: document.getElementById('studentName'),
+                error: document.getElementById('studentNameError'),
+                pattern: /^[a-zA-Z\s]+$/
+            },
+             {
+                input: document.getElementById('orgType'),
+                error: document.getElementById('orgTypeError'),
+                pattern: /^[a-zA-Z\s]+$/
+            },
+            
+                         {
+                input: document.getElementById('orgplaceofEvent'),
+                error: document.getElementById('orgplaceofEventError'),
+                pattern: /^[a-zA-Z\s]+$/
+            },
+
+                       {
+                input: document.getElementById('orgMobileNumber'),
+                error: document.getElementById('orgMobileNumberError'),
+                pattern: /^[6-9][0-9]*$/
+            },
+            {
+                input: document.getElementById('nameofSpecialschool'),
+                error: document.getElementById('nameofSpecialschoolError'),
+                pattern: /^[a-zA-Z\s]+$/
+            },
+            
+             {
+                input: document.getElementById('typeofSschool'),
+                error: document.getElementById('typeofSschoolError'),
+                pattern: /^[a-zA-Z\s]+$/
+            },
+            {
+                input: document.getElementById('nodalName'),
+                error: document.getElementById('nodalNameError'),
+                pattern: /^[a-zA-Z\s]+$/
+            },
+          
+            
+            {
+                input: document.getElementById('noofstudentDisabilities'),
+                error: document.getElementById('noofstudentDisabilitiesError'),
+                pattern:  /^[0-9]*$/
+            },
+             {
+                input: document.getElementById('noofstudentPassed10'),
+                error: document.getElementById('noofstudentPassed10Error'),
+                pattern:  /^[0-9]*$/
+            },
+             
+            {
+                input: document.getElementById('nodalMobile'),
+                error: document.getElementById('nodalMobileError'),
+                pattern: /^[6-9][0-9]*$/
+            }
+        ];
+
+        fields.forEach(field => {
+            field.input.addEventListener('input', function() {
+                if (field.input.value && !field.pattern.test(field.input.value)) {
+                    field.error.style.display = 'inline';
+                    field.input.value = '';
+                } else {
+                    field.error.style.display = 'none';
+                }
+            });
+        });        
+        
+        
+      
+           document.getElementById('nodalEmail').addEventListener('input', function(event) {
+            const emailInput = event.target;
+            const emailError = document.getElementById('emailError');
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if (emailInput.value && !emailPattern.test(emailInput.value)) {
+                emailError.style.display = 'inline';
+                emailInput.classList.add('invalid');
+                emailInput.classList.remove('valid');
+            } else {
+                emailError.style.display = 'none';
+                emailInput.classList.add('valid');
+                emailInput.classList.remove('invalid');
+            }
+        });
+      
+      
+       document.getElementById('nodalAddress').addEventListener('input', function(event) {
+            const emailInput = event.target;
+            const emailError = document.getElementById('addressError');
+            const emailPattern = /^[a-zA-Z0-9\s,.'-]{3,}$/;
+
+            if (emailInput.value && !emailPattern.test(emailInput.value)) {
+                emailError.style.display = 'inline';
+                emailInput.classList.add('invalid');
+                emailInput.classList.remove('valid');
+            } else {
+                emailError.style.display = 'none';
+                emailInput.classList.add('valid');
+                emailInput.classList.remove('invalid');
+            }
+        });
+        
+        
+        function validateDateRange() {
+            const startDateInput = document.getElementById('orgStartevent');
+            const endDateInput = document.getElementById('orgeenddatEevent');
+            const startDate = new Date(startDateInput.value);
+            const endDate = new Date(endDateInput.value);
+            const maxDateDifference = 15; // Maximum allowed days between start and end date
+
+            if (startDateInput.value && endDateInput.value) {
+                const differenceInTime = endDate.getTime() - startDate.getTime();
+                const differenceInDays = differenceInTime / (1000 * 3600 * 24);
+
+                if (differenceInDays > maxDateDifference) {
+                    document.getElementById('endDateError').style.display = 'inline';
+                } else {
+                    document.getElementById('endDateError').style.display = 'none';
+                }
+            }
+        }
+   
+   function validatePhone() {
+            const phoneInput = document.getElementById('orgMobileNumber');
+            const phonePattern = /^[6-9]\d{9}$/;
+
+            if (!phonePattern.test(phoneInput.value)) {
+                document.getElementById('orgMobileNumberError').style.display = 'inline';
+            } else {
+                document.getElementById('orgMobileNumberError').style.display = 'none';
+            }
+        }
+        
+        </script>
+  
+	   <script>
+		$('#stateSelect').change(function() {
+    var stateId = $(this).val();
+
+    $.ajax({
+        url: 'braille/api/districts/byState/' + stateId,
+        type: 'GET',
+        success: function(districts) {
+            // Assuming you have a dropdown for districts with id="districtSelect"
+            $('#districtSelect').empty();
+            $.each(districts, function(index, district) {
+                $('#districtSelect').append($('<option>').text(district.name).val(district.id));
+            });
+        },
+        error: function() {
+            console.error('Error fetching districts');
+        }
+    });
+});
+	</script>
+	
+	<script>
+			$(document).on('change', '.classSelect, .languageSelect', function() {
+    var classId = $('.classSelect').val();
+        var language = $('.languageSelect').val();
+        
+    $.ajax({
+        url: '/braille/individualuser/bookbyLanaguage/' + language + '/'+ classId,
+        type: 'GET',
+        success: function(response) {
+            // Assuming you have a dropdown for districts with id="districtSelect"
+            $('#bookSelect').empty();
+            $.each(response, function(index, district) {
+				var optionText = district.bookName + "( Class:"+ district.bookClass+ ")"; 
+                $('#bookSelect').append($('<option>').text(optionText).val(district.bookId));
+            });
+        },
+        error: function() {
+            console.error('Error fetching districts');
+        }
+    });
+});
+
+
+	</script>
+  
+     <script th:src="@{/plugins/common/common.min.js}"></script>
+    <script th:src="@{/js/custom.min.js}"></script>
+    <script th:src="@{/js/settings.js}"></script>
+    <script th:src="@{/js/gleek.js}"></script>
+    <script th:src="@{/js/styleSwitcher.js}"></script>
+
+    <!-- Chartjs -->
+    <script th:src="@{/plugins/chart.js/Chart.bundle.min.js}"></script>
+    <!-- Circle progress -->
+    <script th:src="@{/plugins/circle-progress/circle-progress.min.js}"></script>
+    <!-- Datamap -->
+    <script th:src="@{/plugins/d3v3/index.js}"></script>
+    <script th:src="@{/plugins/topojson/topojson.min.js}"></script>
+    <script th:src="@{/plugins/datamaps/datamaps.world.min.js}"></script>
+    <!-- Morrisjs -->
+    <script th:src="@{/plugins/raphael/raphael.min.js}"></script>
+    <script th:src="@{/plugins/morris/morris.min.js}"></script>
+    <!-- Pignose Calender -->
+    <script th:src="@{/plugins/moment/moment.min.js}"></script>
+    <script th:src="@{/plugins/pg-calendar/js/pignose.calendar.min.js}"></script>
+    <!-- ChartistJS -->
+    <script th:src="@{/plugins/chartist/js/chartist.min.js}"></script>
+    <script th:src="@{/plugins/chartist-plugin-tooltips/js/chartist-plugin-tooltip.min.js}"></script>
+
+<script th:src="@{/plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{/plugins/jquery-validation/jquery.validate.min.js}"></script>
+  <script th:src="@{/js/plugins-init/jquery-steps-init.js}"></script>
+
+    <script th:src="@{/js/dashboard/dashboard-1.js}"></script>
+
+</body>
+
+</html>

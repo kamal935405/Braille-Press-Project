@@ -1,0 +1,158 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayoutind}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+	<script type="text/javascript" src=" https://code.jquery.com/jquery-3.5.1.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script src="../customejs/fresh_online_application_form.js"></script>
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+		<div class="row page-titles mx-0">
+			<div class="col p-md-0">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+
+				</ol>
+
+
+			</div>
+		</div>
+
+		<div class="row page-titles mx-0">
+
+		</div>
+		<!-- row -->
+
+		<div class="container-fluid">
+			<div class="row">
+
+				<div class="col-md-12">
+
+					<div class="card">
+						<div class="card-body">
+							<div class="card-title">
+
+							</div>
+							<div class="">
+								<form action="#" th:action="@{/braille/individualuser/save_requestd_item}"
+									th:object="${listrequestD}" method="post">
+									<table class="table">
+										<thead>
+											<tr>
+												<th>S No.</th>
+												<th>Name Of book</th>
+												<th>Book Class</th>
+												<th>Quantity</th>
+												<th>Release quantity</th>
+
+											</tr>
+										</thead>
+										<tbody>
+											<tr th:each="item, iterStat : ${listrequestD.releaserequesttoSchool}">
+
+												<td th:text="${iterStat.count}"></td>
+												<td th:text="${item.bookmaster.bookName}"></td>
+												<td th:text="${item.bookmaster.bookClass}"></td>
+												<td th:text="${item.quantity}"></td> <input type="hidden"
+													th:field="*{releaserequesttoSchool[__${iterStat.index}__].requestId}"
+													th:value="${item.requestId}">
+												<input type="hidden"
+													th:field="*{releaserequesttoSchool[__${iterStat.index}__].specialSchoolId}"
+													th:value="${item.specialSchoolId}">
+												<input type="hidden"
+													th:field="*{releaserequesttoSchool[__${iterStat.index}__].braillepressId}"
+													th:value="${item.braillepressId}">
+												<input type="hidden"
+													th:field="*{releaserequesttoSchool[__${iterStat.index}__].year}"
+													th:value="${item.year}">
+												<input type="hidden"
+													th:field="*{releaserequesttoSchool[__${iterStat.index}__].bookmaster.bookId}"
+													th:value="${item.bookmaster.bookId}">
+
+												</td>
+
+
+												<td>
+												    <input type="number" class="form-control" 
+												           th:field="*{releaserequesttoSchool[__${iterStat.index}__].quantity}" 
+												           placeholder="Enter quantity">     
+												</td>
+
+
+											</tr>
+
+										</tbody>
+									</table>
+									<div class="row">
+										<div class="col-3">
+
+											<button type="submit" value="submit"
+												class="btn btn-primary">Submit</a></button>
+
+										</div>
+									</div>
+							</div>
+						</div>
+
+					</div>
+
+
+				</div>
+
+				<div id="menu1" class="tab-pane fade">
+					<section>
+
+
+						<div class="col-md-6 col-lg-12">
+							<div class="card">
+								<div class="card-header"></div>
+								<div class="card-body">
+									<blockquote class="blockquote mb-0">
+										<p>Please First part A of form</p>
+										<footer class="blockquote-footer">Someone famous in <cite
+												title="Source Title">Source Title</cite>
+										</footer>
+									</blockquote>
+								</div>
+							</div>
+						</div>
+
+					</section>
+				</div>
+				<h4></h4>
+
+
+			</div>
+
+			<section>
+
+			</section>
+
+
+		</div>
+
+
+	</div>
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+</body>
+
+</html>

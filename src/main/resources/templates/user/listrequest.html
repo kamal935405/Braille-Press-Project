@@ -1,0 +1,228 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayoutind}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+
+
+
+	<script type="text/javascript" src=" https://code.jquery.com/jquery-3.5.1.js"></script>
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script src="../customejs/fresh_online_application_form.js"></script>
+	
+	<style>
+	    .card {
+	        border: 1px solid #ddd;
+	        border-radius: 8px;
+	        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	        margin: 20px;
+	    }
+
+	    .card-body {
+	        padding: 20px;
+	    }
+
+	    .table {
+	        width: 100%;
+	        margin: 0;
+	        border-collapse: collapse;
+	    }
+
+	    .table thead th {
+	        background-color: #f8f9fa;
+	        color: #343a40;
+	        padding: 10px;
+	        text-align: left;
+	    }
+
+	    .table tbody td {
+	        padding: 10px;
+	        border-bottom: 1px solid #dee2e6;
+	    }
+
+	    .table tbody tr:hover {
+	        background-color: #f1f1f1;
+	    }
+
+	    .table-xs td, .table-xs th {
+	        padding: 8px;
+	    }
+
+	    .color-primary {
+	        color: #007bff;
+	    }
+
+	    .color-primary a {
+	        color: #007bff;
+	        text-decoration: none;
+	    }
+
+	    .color-primary a:hover {
+	        text-decoration: underline;
+	    }
+
+	    .first-caps {
+	        text-transform: capitalize;
+	    }
+	    
+	    .nav-link {
+	        font-size: 14px;
+	        padding: 8px 12px;
+	        display: inline-block;
+	        border-radius: 4px;
+	        transition: background-color 0.3s ease;
+	    }
+
+	    .nav-link:hover {
+	        background-color: #e9ecef;
+	    }
+
+	    .alert-danger {
+	        background-color: #f8d7da;
+	        color: #721c24;
+	        border: 1px solid #f5c6cb;
+	        padding: 10px;
+	        border-radius: 4px;
+	        margin-bottom: 15px;
+	    }
+
+	    .alert-success {
+	        background-color: #d4edda;
+	        color: #155724;
+	        border: 1px solid #c3e6cb;
+	        padding: 10px;
+	        border-radius: 4px;
+	        margin-bottom: 15px;
+	    }
+	</style>
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+
+		<div class="row page-titles mx-0">
+			<div class="col p-md-0">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+					
+				</ol>
+				
+				
+			</div>
+		</div>
+
+		<!-- row -->
+
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-lg-12">
+						<div class="card">
+							<div class="card-body">
+								<div class="card-title" style="margin-bottom: 20px;">
+									<h3 class="text-primary">Books Request By Special School</h3>
+								</div>
+								<div class="">
+									<table class="table">
+										<thead>
+											<tr>
+												<th>S No.</th>
+												<th>School Name</th>
+												<th>School Contact Number</th>
+												<th>Book Request Date</th>
+												<th>View Detail</th>
+		
+											</tr>
+										</thead>
+										<tbody>
+											<tr th:each="item, iter : ${listrequest}">
+												<td th:text="${iter.index + 1}"></td>
+												<td th:text="${item.school.nameofSchool}"></td>
+												<td th:text="${item.school.mobileNumber}"></td>
+												<td th:text="${item.createdAt}"></td>
+												<td class="color-primary"><a class="nav-link"
+														th:href="@{/braille/individualuser/request/(requestid=${item.requestId})}">View</a>
+												</td>
+											</tr>
+		
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+		
+			</div>
+		
+		
+		</div>
+
+
+				<!--============================================================ PART A END =====================================================================================================-->
+	
+				<div id="menu1" class="tab-pane fade">
+					<section>
+
+
+						<div class="col-md-6 col-lg-12">
+							<div class="card">
+								<div class="card-header"></div>
+								<div class="card-body">
+									<blockquote class="blockquote mb-0">
+										<p>Please First part A of form</p>
+										<footer class="blockquote-footer">Someone famous in <cite
+												title="Source Title">Source Title</cite>
+										</footer>
+									</blockquote>
+								</div>
+							</div>
+						</div>
+						
+					</section>
+				</div>
+				<h4></h4>
+
+
+			</div>
+
+			<section>
+
+			</section>
+
+
+		</div>
+		
+		
+	</div>
+	
+
+
+
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+
+
+
+</body>
+
+</html>

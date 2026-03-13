@@ -1,0 +1,328 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/userlayout}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+
+
+
+	<script type="text/javascript" src=" https://code.jquery.com/jquery-3.5.1.js"></script>
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<!--<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>-->
+
+
+	<script th:src="@{/customejs/fresh_online_application_form.js}"></script>
+	
+	
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+
+		<div class="row page-titles mx-0">
+			<div class="col p-md-0">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+				</ol>
+			</div>
+		</div>
+		<!-- row -->
+
+		<div class="container-fluid">
+			<div class="row">
+
+				<div class="col-md-12">
+
+					<h3 style="text-align: center;">Preview of Application</h3>
+	<form  id="fershPartAForm" th:action="@{/user/save-org-form}" th:object="${organizationDTO}"
+						method="POST"   class="step-form-horizontal"  enctype="multipart/form-data">
+
+
+
+					
+								<section>
+
+									<h1 style="text-align: center; color: blue;"> </h1>
+									
+									
+									<div class="row">
+										<div class="col-6">
+											<label class="form-group"> Financial assistance required for organizing:</label>
+										<select name="category" th:field="*{orgfinType}" th:name="@{orgfinType}" class="form-control" readonly>
+											<option value="0">Choose Category</option>
+											<option value="1">Exhibititons/workshops to showcase the products including paintings, handicraft etc. made by the Pwds</option>
+											<option value="2">Financial assitance to the State/UT Governments for organizing event in the line of Purple Fest</option>	
+											
+										</select>
+										</div>
+										<div class="col-6">
+											<label>Current Year</label>
+											<input type="text" readonly value="2024" class="form-control">
+										</div>
+										
+									</div>
+									<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Name of Organization<span
+														style="color: red;">*</span></label>
+												 <input type="text" th:field="*{orgName}" readonly  class="form-control"  th:name="@{orgName}" name="orgName" th:value="${organizationDTO.orgName}" >
+												 <span th:if="${#fields.hasErrors('orgName')}" th:errors="*{orgName}" style="color: red;"></span>					
+											
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Whether Registered Under Societites Act/Companies Act/Trust Act<span
+														style="color: red;">*</span>
+													</label>
+												<input type="text" readonly class="form-control"  th:field="*{orgType}" name="orgType"  th:name="@{orgType}" th:value="${organizationDTO.orgType}" >
+												 <span th:if="${#fields.hasErrors('orgType')}" th:errors="*{orgType}" style="color: red;"></span>
+											</div>
+										</div>
+										</div>
+										<div class="row">
+											<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Registration Number*
+													</label>
+												<input type="text" th:field="*{orgRegistration}" class="form-control" name="orgRegistration" th:name="@{orgRegistration}" readonly>
+											</div>
+										</div>
+									
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group"  style="font-weight: bold;">Contact Details*</label>
+												<input type="text" th:field="*{orgMobileNumber}" th:name="@{orgMobileNumber}" class="form-control"   >
+											 <span th:if="${#fields.hasErrors('orgMobileNumber')}" th:errors="*{orgMobileNumber}" style="color: red;"></span>
+											</div>
+										</div>
+										
+
+								<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">level of the Event*
+													<span style="color: red;">*</span></label>
+												<select type="text"  class="form-control" name="orglevelofEvent" th:name="@{orglevelofEvent}" readonly>
+													<option value="0">Choose Level </option>
+													<option value="1">State</option>
+													<option value="2">National</option>
+													<option value="3">International Level</option>
+												</select>
+												<span th:if="${#fields.hasErrors('orgplaceofEvent')}" th:errors="*{orgplaceofEvent}" style="color: red;"></span>
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Place of Event*
+													<span style="color: red;">*</span></label>
+												<input type="text" th:field="*{orgplaceofEvent}"  class="form-control" name="orgplaceofEvent" th:name="@{orgplaceofEvent}" readonly>
+												<span th:if="${#fields.hasErrors('orgplaceofEvent')}" th:errors="*{orgplaceofEvent}" style="color: red;"></span>
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Start Date of Event*
+													<span style="color: red;">*</span></label>
+												<input type="date"  class="form-control" th:field="*{orgStartevent}" name="orgStartevent" th:name="@{orgStartevent}" readonly>
+													<span th:if="${#fields.hasErrors('orgStartevent')}" th:errors="*{orgStartevent}" style="color: red;"></span>
+											</div>
+										</div>
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">End Date of Event
+													<span style="color: red;">*</span></label>
+												<input type="date"  class="form-control" name="orgeenddatEevent" th:field="*{orgeenddatEevent}" th:name="@{orgeenddatEevent}" readonly >
+											</div>
+										</div>
+
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Expected Number of Pwds participating 
+													<span style="color: red;">*</span></label>
+												<input type="text" th:field="*{orgExpectedevent}" class="form-control" name="orgExpectedevent" th:name="@{orgExpectedevent}" readonly>
+											<span th:if="${#fields.hasErrors('orgExpectedevent')}" th:errors="*{orgExpectedevent}" style="color: red;"></span>
+											</div>
+										</div>
+
+                               <div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Types of Products to be displayed 
+													<span style="color: red;">*</span></label>
+												<input type="text"  class="form-control" th:field="*{orgProducts}" th:name="@{orgProducts}" readonly>
+												<span th:if="${#fields.hasErrors('orgProducts')}" th:errors="*{orgProducts}" style="color: red;"></span>
+											</div>
+										</div>
+<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Marketing/trade associations/startup involved *
+													<span style="color: red;">*</span></label>
+												<input type="text" th:field="*{orgMarketing}" class="form-control" name="orgMarketing" th:name="@{orgMarketing}" readonly>
+											</div>
+										</div>
+
+										
+
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Prior experience of the Organization in the same field 
+												 <span style="color: red;">*</span></label>
+												<input type="text"  th:field="*{orgExperience}" class="form-control" name="orgExperience" th:name="@{orgExperience}" readonly>
+											</div>
+										</div>
+
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Registration certificate under RPwD Act, 2016
+ <span style="color: red;">*</span></label>
+			<input type="file" the:field="*{orgCertificatefile_path1}" th:name="@{orgCertificatefile_path1}" class="form-control" placeholder=" Society Name" readonly>
+													</div>
+												</div>
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Memorandum of Association </label>
+							<input type="file" th:name="@{orgMemofile_path1}"
+															class="form-control" placeholder=" Society Name "  readonly>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Supporting Documents showing prior Experience of the organization 
+ <span style="color: red;">*</span></label>
+						<input type="file" the:field="*{orgSupportingfile_path1}" th:name="@{orgSupportingfile_path1}"
+															class="form-control" placeholder=" Society Name "name="orgSupportingfile" readonly>
+													</div>
+												</div>
+
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															PAN/TNN/GST Number</label>
+							<input type="file" th:name="@{orgPanfile_path1}"
+															class="form-control" placeholder=" Society Name " readonly >
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															A certificate stating that financial assistance has not been obtained from any other source for the same purpose
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{orgCertificatestatingfile_path1}"
+															class="form-control" placeholder=" Society Name "  readonly>
+													</div>
+												</div>
+<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Any other document relevant to the proposal
+ <span style="color: red;">*</span></label>
+														<input type="file" th:name="@{orgAnyotherfile_path1}" class="form-control" placeholder=" Society Name " name="orgAnyotherfile" readonly>
+													</div>
+												</div>
+											
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													<div class="form-group">
+														<label class="form-group" style="font-weight: bold;">
+															Aadhar Number
+ <span style="color: red;">*</span></label>
+														<input type="file" th:field="*{orgAadharnumberfile_path1}" th:name="@{orgAadharnumberfile_path1}"
+															class="form-control" placeholder=" Society Name "   readonly>
+													</div>
+												</div>
+<div class="col-lg-6">
+												
+												</div>
+											
+											</div>
+										</div>
+
+										<div class="col-lg-12">
+											<div class="form-group">
+
+
+												<input type="checkbox" th:name="@{instituteLegalStatusDoc}" >
+												&nbsp;&nbsp;
+			<label class="form-group" style="font-weight: bold;">I hereby declared that the infromation and documents provided above is true to the best of knowledge and nothing has been concealed therefrom</label>
+											</div>
+										</div>
+
+
+
+									</div>
+		<button type="submit" th:name="Status" value="edit" id="fershPartASubmit"
+										class="btn btn-primary">Edit</button>
+										
+			<button type="submit" th:name="Status" id="fershPartASubmit"
+										class="btn btn-primary" value="submitted">Final Submission</button>
+										
+										
+								</section>
+
+					</form>
+
+				</div>
+
+				<!--============================================================ PART A END =====================================================================================================-->
+	
+				
+				<h4></h4>
+
+
+			</div>
+
+			<section>
+
+			</section>
+
+
+		</div>
+		
+		
+	</div>
+	
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,216 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" lang="en"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>Dashboard </title>
+
+	<link th:href="@{../plugins/jquery-steps/css/jquery.steps.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css}" rel="stylesheet">
+	<link th:href="@{../css/style.css.map}" rel="stylesheet">
+
+	<script th:src="@{../js/plugins-init/jquery-steps-init.js}"></script>
+
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script th:src="@{../js/customejs/fresh_online_application_form.js}"></script>
+	 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+</head>
+
+<body>
+	<div layout:fragment="content">
+
+
+		<div class="row page-titles mx-0">
+			<div class="col p-md-0">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+				</ol>
+			</div>
+		</div>
+		<!-- row -->
+
+		<div class="container-fluid">
+			<div class="card">
+				<div class="card-body" style=" padding: 0.0rem 1.81rem;">
+			<div class="row">
+
+				<div class="col-md-12">
+
+					
+	<form  id="fershPartAForm" th:action="@{/user/save-org-form}" th:object="${distdtobybptoSchool}"
+						method="POST"   class="step-form-horizontal"  enctype="multipart/form-data">
+						
+<h3>Basic Details of the Organization</h3>
+<hr style="width:100%;text-align:left;margin-left:0">
+	
+								<section>
+
+									<h1 style="text-align: center; color: blue;"> </h1>
+									
+									
+									
+									<div class="row">
+										<div class="col-lg-6">
+											<div class="form-group">
+												<label class="form-group" style="font-weight: bold;">Special School<span
+														style="color: red;">*</span></label>
+												<select id="stateSelect" name="specialschoolId" th:field="*{specialschoolId}" class="form-control">
+													
+														<option th:each="row : ${schoollist}" th:value="${row.schoolId}" th:text="${row.nameofSchool}" ></option>
+													
+												</select>
+												<span th:if="${#fields.hasErrors('specialschoolId')}" th:errors="*{specialschoolId}" style="color: red;"></span>							
+											
+											</div>
+										</div>
+
+										
+										</div>
+										
+									<div class="row">
+								
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												
+</div>
+<h3  style="margin-top: 50px;">Choose Books </h3>
+<hr style="width:100%;text-align:left;margin-left:0">
+
+<div class="row" >
+	<div class="col-12">
+	<table id="myTable" width="100%" >
+		<thead>
+		<tr>
+		
+		<th>Books Class</th>
+		<th>Books Langauge</th>
+		<th>Books Name</th>
+		</tr>
+		</thead>
+		<tbody>
+		<tr >
+					
+		<td><select id="classSelect" name="specialschoolId" th:field="*{specialschoolId}" class="form-control">
+			<option value="not choose">Choose Class</option>
+								<option th:each="row : ${classList}" th:value="${row.classType}" th:text="${row.classType}" ></option>					
+												</select></td>
+		<td><select id="languageSelect" class="form-control">
+			<option>Choose Language</option>
+			<option value="Hindi">Hindi</option><option value="English">English</option></select></td>
+		<td>
+			<select id="bookSelect" name="specialschoolId" th:field="*{specialschoolId}" class="form-control">
+				
+													
+												</select>
+		</td>
+		</tr>
+		
+	    <script>
+        let rowIndex = 0;
+
+        function addRow() {
+            rowIndex++;
+            var newRow = '<tr>' +
+                '<td><input type="text" name="organizationfundList[' + rowIndex + '].orgfundDescription" class="form-control"></td>' +
+                '<td><input type="text" name="organizationfundList[' + rowIndex + '].orgfundSought" class="form-control"></td>' +
+                '<td><button onclick="deleteRow(this)">Delete</button></td>' +
+                '</tr>';
+            $('#myTable tbody').append(newRow);
+        }
+
+        function deleteRow(btn) {
+            $(btn).closest('tr').remove();
+        }
+    </script>
+    </tbody>
+	</table>
+	 <a id="myTable" href="#" onclick="addRow();return false;" style="">Add More</a>
+	</div>
+</div>
+<hr style="width:100%;text-align:left;margin-left:0">
+
+
+<div class="row">
+	<div class="col-lg-6">
+													
+												</div>
+												
+													
+												</div>
+											</div>
+										</div>
+										
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												
+										
+											
+											</div>
+										</div>
+										<div class="col-lg-12" id="society">
+											<div class="row">
+												<div class="col-lg-6">
+													
+													</div>
+												</div>
+<div class="col-lg-6">
+												
+												</div>
+											
+											</div>
+										</div>
+
+									</div>
+									<div class="row" style="margin-bottom: 50px;">
+	
+	<button type="submit" th:field="*{Status}" th:name="Status" value="submitted" class="btn btn-primary" style="margin-left: 30px;">Submit</button>
+								</section>
+</div>
+
+
+					</form>
+				</div>
+
+
+				<!--============================================================ PART A END =====================================================================================================-->
+	
+
+			</div>
+
+			</div>
+			</div>
+
+
+		</div>
+		
+		
+	</div>
+	
+
+ <script>
+        document.querySelectorAll('button[type="submit"]').forEach(button => {
+            button.addEventListener('click', function() {
+                document.getElementById('submissionForm').action = '/submit-' + this.value;
+            });
+        });
+    </script>
+
+
+	<script th:src="@{../plugins/common/common.min.js}"></script>
+	<script th:src="@{../js/custom.min.js}"></script>
+	<script th:src="@{../js/settings.js}"></script>
+	<script th:src="@{../js/gleek.js}"></script>
+	<script th:src="@{../js/styleSwitcher.js}"></script>
+
+
+	<script th:src="@{../plugins/jquery-steps/build/jquery.steps.min.js}"></script>
+	<script th:src="@{../plugins/jquery-validation/jquery.validate.min.js}"></script>
+
+
+	
+
+</body>
+
+</html>
